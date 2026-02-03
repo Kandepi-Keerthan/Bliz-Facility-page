@@ -8,11 +8,13 @@ import { LoadingOverlay } from '@/components/loading-overlay';
 import { VariantNav } from '@/components/variant-nav';
 import { VARIANTS } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
-import { Twitter, Instagram, Facebook } from 'lucide-react';
+import { Twitter, Instagram, Facebook, Droplets, ShieldCheck, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { NutritionFacts } from '@/components/sections/nutrition-facts';
 import { FAQSection } from '@/components/sections/faq-section';
 import { Footer } from '@/components/footer';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
   const [variantIndex, setVariantIndex] = useState(0);
@@ -22,6 +24,7 @@ export default function Home() {
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const currentVariant = VARIANTS[variantIndex];
+  const waterAdImage = PlaceHolderImages.find(img => img.id === 'water-ad-bg');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -76,15 +79,15 @@ export default function Home() {
             scrollProgress > 0.6 ? "opacity-0 translate-y-[-20px] pointer-events-none" : "opacity-100 translate-y-0"
           )}>
             <div className="space-y-1 mb-4">
-              <h1 className="text-3xl md:text-4xl font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
+              <h1 className="text-2xl md:text-3xl font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
                 {currentVariant.name}
               </h1>
-              <p className="text-[8px] uppercase tracking-[0.4em] font-black text-white/70">
+              <p className="text-[7px] uppercase tracking-[0.4em] font-black text-white/70">
                 {currentVariant.subtitle}
               </p>
             </div>
             
-            <p className="text-[11px] md:text-xs text-white/80 leading-relaxed mb-6 max-w-[240px] backdrop-blur-md bg-black/20 p-4 rounded-[1.25rem] border border-white/10">
+            <p className="text-[10px] text-white/80 leading-relaxed mb-6 max-w-[200px] backdrop-blur-md bg-black/10 p-4 rounded-[1rem] border border-white/10">
               {currentVariant.description}
             </p>
             
@@ -92,13 +95,13 @@ export default function Home() {
               <Button 
                 size="sm" 
                 variant="outline" 
-                className="rounded-full bg-transparent text-white border-white hover:bg-white hover:text-black px-5 py-3 text-[9px] font-bold uppercase tracking-widest transition-all"
+                className="rounded-full bg-transparent text-white border-white hover:bg-white hover:text-black px-4 py-2 text-[8px] font-bold uppercase tracking-widest transition-all"
               >
                 Details
               </Button>
               <Button 
                 size="sm" 
-                className="rounded-full bg-white text-black hover:scale-105 px-5 py-3 text-[9px] font-bold uppercase tracking-widest transition-all border-none"
+                className="rounded-full bg-white text-black hover:scale-105 px-4 py-2 text-[8px] font-bold uppercase tracking-widest transition-all border-none"
                 style={{ backgroundColor: currentVariant.themeColor, color: '#000' }}
               >
                 Shop
@@ -137,24 +140,69 @@ export default function Home() {
       {/* Below the Fold Content */}
       <div className="relative z-20 bg-background shadow-[0_-100px_200px_rgba(0,0,0,0.7)]">
         
-        <section id="ingredients" className="py-32 px-6">
-          <div className="max-w-7xl mx-auto">
-            <div className="mb-20 text-center">
-              <h2 className="text-xs uppercase tracking-[0.5em] text-muted-foreground mb-4">The Formula</h2>
-              <h3 className="text-6xl font-black tracking-tight leading-tight">PREMIUM FUEL FOR<br/>PEAK PERFORMANCE.</h3>
-            </div>
-            
-            <div className="grid md:grid-cols-3 gap-10">
-              {[
-                { title: 'Prebiotic Fiber', desc: 'Sourced from organic chicory root to optimize gut health and long-term vitality.' },
-                { title: 'Electrolytes', desc: 'A precision blend of potassium and magnesium to maintain cellular hydration.' },
-                { title: 'Botanical Vitality', desc: 'Natural energy from green tea and guarana for sustained mental clarity.' },
-              ].map((ing, i) => (
-                <div key={i} className="group p-12 rounded-[3rem] bg-secondary/50 border border-border/50 hover:border-primary/20 transition-all hover:shadow-2xl">
-                  <h4 className="text-3xl font-black mb-6 group-hover:translate-x-2 transition-transform">{ing.title}</h4>
-                  <p className="text-muted-foreground text-lg leading-relaxed">{ing.desc}</p>
+        {/* Drinking Water Advertisement Section */}
+        <section id="ingredients" className="relative py-40 overflow-hidden">
+          <div className="absolute inset-0 z-0">
+            <Image 
+              src={waterAdImage?.imageUrl || "https://images.unsplash.com/photo-1559839914-17aae19cea9e?auto=format&fit=crop&q=80&w=2000"} 
+              alt="Pristine Water"
+              fill
+              className="object-cover opacity-20 dark:opacity-10 scale-110"
+              data-ai-hint="pristine lake"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
+          </div>
+
+          <div className="relative z-10 max-w-7xl mx-auto px-6">
+            <div className="grid lg:grid-cols-2 gap-20 items-center">
+              <div className="space-y-12">
+                <div className="space-y-4">
+                  <h2 className="text-sm uppercase tracking-[0.6em] text-primary font-bold">The Gold Standard</h2>
+                  <h3 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] text-foreground">
+                    PURE BY NATURE.<br/>
+                    <span className="text-primary/40">REFINED BY BLIZ.</span>
+                  </h3>
                 </div>
-              ))}
+                
+                <p className="text-xl text-muted-foreground leading-relaxed max-w-xl">
+                  Not all water is created equal. Bliz BigStar is a testament to purity—harvested from deep glacial aquifers and enhanced with the precision of modern science.
+                </p>
+
+                <div className="grid sm:grid-cols-3 gap-8 pt-8">
+                  {[
+                    { icon: <Droplets className="w-8 h-8 text-primary" />, label: 'Glacial Origin', sub: 'Pristine Source' },
+                    { icon: <ShieldCheck className="w-8 h-8 text-primary" />, label: '7-Step Filter', sub: 'Triple Purified' },
+                    { icon: <Zap className="w-8 h-8 text-primary" />, label: 'pH Balanced', sub: 'Enriched Ionic' },
+                  ].map((item, i) => (
+                    <div key={i} className="space-y-3">
+                      <div className="w-16 h-16 rounded-2xl bg-primary/5 flex items-center justify-center border border-primary/10">
+                        {item.icon}
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-lg leading-tight">{item.label}</h4>
+                        <p className="text-xs uppercase tracking-widest text-muted-foreground">{item.sub}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="relative group">
+                <div className="absolute -inset-4 bg-primary/20 rounded-[4rem] blur-3xl group-hover:bg-primary/30 transition-all duration-1000 opacity-20" />
+                <div className="relative aspect-[4/5] w-full rounded-[4rem] overflow-hidden border border-white/10 shadow-2xl">
+                   <Image 
+                    src={PlaceHolderImages.find(img => img.id === 'hero-water')?.imageUrl || ""} 
+                    alt="The BigStar Bottle"
+                    fill
+                    className="object-cover scale-100 group-hover:scale-105 transition-transform duration-700"
+                    data-ai-hint="water bottle"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-12">
+                    <p className="text-white/60 text-xs uppercase tracking-[0.3em] font-bold mb-2">Signature Experience</p>
+                    <h4 className="text-4xl font-black text-white tracking-tight">CRISP. COLD. CLEAR.</h4>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>

@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-water",
+      "description": "Bliz BigStar Water Bottle Studio Shot",
+      "imageUrl": "https://images.unsplash.com/photo-1565151448704-33d96c51fff0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3YXRlciUyMGJvdHRsZSUyMHN0dWRpb3xlbnwwfHx8fDE3NzAxMjAwNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "water bottle studio"
+    },
+    {
+      "id": "hero-grape",
+      "description": "Andy Grape Soda Can with Grapes",
+      "imageUrl": "https://images.unsplash.com/photo-1746559882846-7bcea6697a88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncmFwZSUyMHNvZGElMjBjYW58ZW58MHx8fHwxNzcwMTIwMDYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "grape soda can"
+    },
+    {
+      "id": "hero-cherry",
+      "description": "Cherry Cola Can Studio Shot",
+      "imageUrl": "https://images.unsplash.com/photo-1667924597953-1aa15039da56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaGVycnklMjBjb2xhJTIwc29kYXxlbnwwfHx8fDE3NzAxMjAwNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cherry cola soda"
+    },
+    {
+      "id": "product-about",
+      "description": "Close up of fizzy drink bubbles",
+      "imageUrl": "https://images.unsplash.com/photo-1603569239784-0a4b159fa3dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzb2RhJTIwYnViYmxlc3xlbnwwfHx8fDE3NzAxMjAwNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soda bubbles"
+    }
+  ]
 }

@@ -26,16 +26,12 @@ export default function Home() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // Extended flow: Animation now completes over 1.5x the screen height
-      // This makes the transition into the next section feel more integrated
       const viewportHeight = window.innerHeight;
-      const progress = window.scrollY / (viewportHeight * 1.5);
+      // Animation completes over 2x viewport height for a sustained feel
+      const animationDuration = viewportHeight * 2;
+      const progress = window.scrollY / animationDuration;
       
-      if (progress <= 1) {
-        setScrollProgress(progress);
-      } else {
-        setScrollProgress(1);
-      }
+      setScrollProgress(Math.min(1, progress));
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -60,7 +56,7 @@ export default function Home() {
   };
 
   return (
-    <div className="relative min-h-[400vh]">
+    <div className="relative min-h-[500vh]">
       <LoadingOverlay progress={loadingProgress} visible={isLoading} />
       
       <Navbar />
@@ -73,39 +69,39 @@ export default function Home() {
         onLoaded={() => setTimeout(() => setIsLoading(false), 800)}
       />
 
-      {/* Hero Section with Extended Scroll Flow */}
-      <section className="relative h-[150vh] w-full z-10">
+      {/* Hero Section - Height increased to sustain the animation */}
+      <section className="relative h-[300vh] w-full z-10">
         <div className="sticky top-0 h-screen w-full flex flex-col justify-center px-6 md:px-24 overflow-hidden">
           <div className={cn(
-            "max-w-xl w-full flex flex-col items-start text-left transition-all duration-700 transform",
+            "max-w-md w-full flex flex-col items-start text-left transition-all duration-700 transform",
             isTransitioning ? "opacity-0 -translate-x-12 scale-95" : "opacity-100 translate-x-0 scale-100",
-            // Fade out the hero text as we scroll towards the next section
-            scrollProgress > 0.6 ? "opacity-0 translate-y-[-20px]" : "opacity-100 translate-y-0"
+            // Fade out the text earlier so it doesn't block the bottle as it finishes
+            scrollProgress > 0.4 ? "opacity-0 translate-y-[-20px] pointer-events-none" : "opacity-100 translate-y-0"
           )}>
-            <div className="space-y-2 mb-6">
-              <h1 className="text-5xl md:text-7xl font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
+            <div className="space-y-1 mb-4">
+              <h1 className="text-4xl md:text-5xl font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
                 {currentVariant.name}
               </h1>
-              <p className="text-[10px] md:text-xs uppercase tracking-[0.4em] font-black text-white/70">
+              <p className="text-[10px] uppercase tracking-[0.4em] font-black text-white/70">
                 {currentVariant.subtitle}
               </p>
             </div>
             
-            <p className="text-sm md:text-base text-white/80 leading-relaxed mb-8 max-w-sm backdrop-blur-md bg-black/20 p-5 rounded-[1.5rem] border border-white/10">
+            <p className="text-xs md:text-sm text-white/80 leading-relaxed mb-6 max-w-xs backdrop-blur-md bg-black/20 p-4 rounded-[1.25rem] border border-white/10">
               {currentVariant.description}
             </p>
             
-            <div className="flex flex-col md:flex-row gap-4">
+            <div className="flex gap-3">
               <Button 
-                size="lg" 
+                size="sm" 
                 variant="outline" 
-                className="rounded-full bg-transparent text-white border-white border-2 hover:bg-white hover:text-black px-8 py-6 text-sm font-bold uppercase tracking-widest transition-all"
+                className="rounded-full bg-transparent text-white border-white hover:bg-white hover:text-black px-6 py-4 text-[10px] font-bold uppercase tracking-widest transition-all"
               >
                 Details
               </Button>
               <Button 
-                size="lg" 
-                className="rounded-full bg-white text-black hover:scale-105 px-8 py-6 text-sm font-bold uppercase tracking-widest transition-all border-none"
+                size="sm" 
+                className="rounded-full bg-white text-black hover:scale-105 px-6 py-4 text-[10px] font-bold uppercase tracking-widest transition-all border-none"
                 style={{ backgroundColor: currentVariant.themeColor, color: '#000' }}
               >
                 Shop Now
@@ -117,7 +113,7 @@ export default function Home() {
           {!isLoading && (
             <div className={cn(
               "transition-opacity duration-500",
-              scrollProgress > 0.6 ? "opacity-0 pointer-events-none" : "opacity-100"
+              scrollProgress > 0.5 ? "opacity-0 pointer-events-none" : "opacity-100"
             )}>
               <VariantNav 
                 currentIndex={variantIndex}
@@ -132,7 +128,7 @@ export default function Home() {
           {/* Bottom Social Icons */}
           <div className={cn(
             "absolute bottom-12 left-12 flex gap-10 z-40 transition-opacity duration-500",
-            scrollProgress > 0.8 ? "opacity-0" : "opacity-100"
+            scrollProgress > 0.7 ? "opacity-0" : "opacity-100"
           )}>
             <Twitter className="w-5 h-5 text-white/50 hover:text-white cursor-pointer transition-colors" />
             <Instagram className="w-5 h-5 text-white/50 hover:text-white cursor-pointer transition-colors" />
@@ -141,7 +137,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Below the Fold Content */}
+      {/* Below the Fold Content - Starts after the sustained animation */}
       <div className="relative z-20 bg-background shadow-[0_-100px_200px_rgba(0,0,0,0.7)]">
         <ProductAbout />
         

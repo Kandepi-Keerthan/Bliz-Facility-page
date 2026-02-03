@@ -59,7 +59,20 @@ export const REVIEWS: Review[] = [
 ];
 
 export const FAQS: FAQ[] = [
-  { question: 'What makes Bliz different?', answer: 'We use real fruit juices, botanical extracts, and zero artificial sweeteners. Our drinks are functional, meaning they provide real benefits like hydration and energy.' },
-  { question: 'Is it sugar-free?', answer: 'Yes, all our variants are either sugar-free or contain minimal natural sugars from fruit concentrates.' },
-  { question: 'Where can I buy Bliz?', answer: 'Currently available on our website and in selected premium health stores across the country.' },
+  { 
+    question: 'What is the source of BigStar water?', 
+    answer: 'BigStar is sourced from protected deep glacial aquifers, ensuring it is naturally pure and free from surface-level contaminants from the very start.' 
+  },
+  { 
+    question: 'How is the water purified?', 
+    answer: 'We employ a rigorous 7-step filtration process, including micron filtration, activated carbon, and UV treatment, to guarantee clinical purity while preserving vital ionic balance.' 
+  },
+  { 
+    question: 'What is the pH level of Bliz BigStar?', 
+    answer: 'Our water is meticulously pH balanced to a neutral 7.2-7.4 range, providing a crisp, refreshing taste that is optimal for cellular hydration.' 
+  },
+  { 
+    question: 'Is the packaging eco-friendly?', 
+    answer: 'Yes, our signature bottles are crafted from 100% recyclable materials. We are committed to a sustainable cycle that protects the very sources we harvest from.' 
+  },
 ];

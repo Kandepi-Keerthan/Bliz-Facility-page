@@ -38,9 +38,24 @@ export const VARIANTS: DrinkVariant[] = [
 ];
 
 export const REVIEWS: Review[] = [
-  { id: 'r1', author: 'Sarah J.', text: 'Finally a soda that doesn\'t make me feel guilty. BigStar is my daily go-to!', rating: 5 },
-  { id: 'r2', author: 'Mike D.', text: 'The grape flavor is incredible. Tastes just like my childhood but better ingredients.', rating: 5 },
-  { id: 'r3', author: 'Elena R.', text: 'Perfect carbonation level. The packaging looks premium and fits my aesthetic.', rating: 4 },
+  { 
+    id: 'r1', 
+    author: 'Sarah J.', 
+    text: 'The purity of BigStar is unmatched. It\'s the only water that feels truly refreshing after my morning run.', 
+    rating: 5 
+  },
+  { 
+    id: 'r2', 
+    author: 'Mike D.', 
+    text: 'Crisp, clean, and perfectly balanced. You can really taste the difference in the glacial source.', 
+    rating: 5 
+  },
+  { 
+    id: 'r3', 
+    author: 'Elena R.', 
+    text: 'The absolute clarity of the water and the premium feel of the packaging makes this my favorite hydration choice.', 
+    rating: 5 
+  },
 ];
 
 export const FAQS: FAQ[] = [

@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useCallback } from 'react';
@@ -5,7 +6,7 @@ import { Navbar } from '@/components/navbar';
 import { ParallaxSequence } from '@/components/parallax-sequence';
 import { LoadingOverlay } from '@/components/loading-overlay';
 import { VariantNav } from '@/components/variant-nav';
-import { VARIANTS } from '@/lib/constants';
+import { VARIANTS, REVIEWS } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { Twitter, Instagram, Facebook, Droplets, ShieldCheck, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -215,16 +216,12 @@ export default function Home() {
           <div className="max-w-7xl mx-auto">
              <div className="mb-20 text-center">
               <h2 className="text-xs uppercase tracking-[0.5em] text-muted-foreground mb-4">Endorsements</h2>
-              <h3 className="text-6xl font-black tracking-tight">GLOBAL REFRESHMENT REDEFINED.</h3>
+              <h3 className="text-6xl font-black tracking-tight uppercase">Hydration Redefined.</h3>
             </div>
             
             <div className="grid md:grid-cols-3 gap-10">
-              {[
-                { author: 'Sarah J.', text: 'Finally a soda that doesn\'t make me feel guilty. BigStar is my daily go-to!', rating: 5 },
-                { author: 'Mike D.', text: 'The grape flavor is incredible. Tastes just like my childhood but better ingredients.', rating: 5 },
-                { author: 'Elena R.', text: 'Perfect carbonation level. The packaging looks premium and fits my aesthetic.', rating: 4 },
-              ].map((review, i) => (
-                <div key={i} className="bg-card p-12 rounded-[4rem] border shadow-xl hover:-translate-y-2 transition-transform">
+              {REVIEWS.map((review) => (
+                <div key={review.id} className="bg-card p-12 rounded-[4rem] border shadow-xl hover:-translate-y-2 transition-transform">
                   <div className="flex gap-2 mb-8">
                     {Array.from({ length: 5 }).map((_, star) => (
                       <div key={star} className={cn("w-5 h-5 rounded-full", star < review.rating ? "bg-primary" : "bg-muted")} />

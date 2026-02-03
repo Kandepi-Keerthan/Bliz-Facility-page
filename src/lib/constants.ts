@@ -47,7 +47,7 @@ export const REVIEWS: Review[] = [
   { 
     id: 'r2', 
     author: 'Mike D.', 
-    text: 'Crisp, clean, and perfectly balanced. You can really taste the difference in the glacial source.', 
+    text: 'Crisp, clean, and perfectly balanced. You can really taste the difference in the purity of the source.', 
     rating: 5 
   },
   { 
@@ -61,18 +61,18 @@ export const REVIEWS: Review[] = [
 export const FAQS: FAQ[] = [
   { 
     question: 'What is the source of BigStar water?', 
-    answer: 'BigStar is sourced from protected deep glacial aquifers, ensuring it is naturally pure and free from surface-level contaminants from the very start.' 
+    answer: 'BigStar is sourced directly from our own property\'s pristine ground water. We maintain full control over the extraction and filtration process to ensure the highest quality and consistency from the moment it leaves the ground.' 
   },
   { 
-    question: 'How is the water purified?', 
-    answer: 'We employ a rigorous 7-step filtration process, including micron filtration, activated carbon, and UV treatment, to guarantee clinical purity while preserving vital ionic balance.' 
+    question: 'Are you compliant with government regulations?', 
+    answer: 'Absolutely. We hold all necessary NOCs (No Objection Certificates) and licenses from the government. Our facility operates under strict regulatory supervision to ensure safety and purity in every drop.' 
   },
   { 
-    question: 'What is the pH level of Bliz BigStar?', 
-    answer: 'Our water is meticulously pH balanced to a neutral 7.2-7.4 range, providing a crisp, refreshing taste that is optimal for cellular hydration.' 
+    question: 'What is the TDS level of Bliz BigStar?', 
+    answer: 'Our water is processed to maintain a perfect TDS (Total Dissolved Solids) level. This balanced mineral content ensures a crisp, refreshing taste while providing optimal hydration for your body.' 
   },
   { 
-    question: 'Is the packaging eco-friendly?', 
-    answer: 'Yes, our signature bottles are crafted from 100% recyclable materials. We are committed to a sustainable cycle that protects the very sources we harvest from.' 
+    question: 'Is your packaging sustainable?', 
+    answer: 'Yes, we are committed to being eco-friendly. Our signature bottles are made using 100% recyclable plastic only, helping us reduce environmental impact while delivering premium hydration.' 
   },
 ];

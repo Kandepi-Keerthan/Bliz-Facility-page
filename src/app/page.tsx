@@ -10,7 +10,6 @@ import { VARIANTS } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { Twitter, Instagram, Facebook } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { ProductAbout } from '@/components/sections/product-about';
 import { NutritionFacts } from '@/components/sections/nutrition-facts';
 import { FAQSection } from '@/components/sections/faq-section';
 import { Footer } from '@/components/footer';
@@ -27,7 +26,6 @@ export default function Home() {
   useEffect(() => {
     const handleScroll = () => {
       const viewportHeight = window.innerHeight;
-      // Animation completes over 2x viewport height for a sustained feel
       const animationDuration = viewportHeight * 2;
       const progress = window.scrollY / animationDuration;
       
@@ -69,25 +67,24 @@ export default function Home() {
         onLoaded={() => setTimeout(() => setIsLoading(false), 800)}
       />
 
-      {/* Hero Section - Height increased to sustain the animation */}
+      {/* Hero Section */}
       <section className="relative h-[300vh] w-full z-10">
         <div className="sticky top-0 h-screen w-full flex flex-col justify-center px-6 md:px-24 overflow-hidden">
           <div className={cn(
-            "max-w-md w-full flex flex-col items-start text-left transition-all duration-700 transform",
+            "max-w-xs w-full flex flex-col items-start text-left transition-all duration-700 transform",
             isTransitioning ? "opacity-0 -translate-x-12 scale-95" : "opacity-100 translate-x-0 scale-100",
-            // Fade out the text earlier so it doesn't block the bottle as it finishes
-            scrollProgress > 0.4 ? "opacity-0 translate-y-[-20px] pointer-events-none" : "opacity-100 translate-y-0"
+            scrollProgress > 0.6 ? "opacity-0 translate-y-[-20px] pointer-events-none" : "opacity-100 translate-y-0"
           )}>
             <div className="space-y-1 mb-4">
-              <h1 className="text-4xl md:text-5xl font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
+              <h1 className="text-3xl md:text-4xl font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
                 {currentVariant.name}
               </h1>
-              <p className="text-[10px] uppercase tracking-[0.4em] font-black text-white/70">
+              <p className="text-[8px] uppercase tracking-[0.4em] font-black text-white/70">
                 {currentVariant.subtitle}
               </p>
             </div>
             
-            <p className="text-xs md:text-sm text-white/80 leading-relaxed mb-6 max-w-xs backdrop-blur-md bg-black/20 p-4 rounded-[1.25rem] border border-white/10">
+            <p className="text-[11px] md:text-xs text-white/80 leading-relaxed mb-6 max-w-[240px] backdrop-blur-md bg-black/20 p-4 rounded-[1.25rem] border border-white/10">
               {currentVariant.description}
             </p>
             
@@ -95,16 +92,16 @@ export default function Home() {
               <Button 
                 size="sm" 
                 variant="outline" 
-                className="rounded-full bg-transparent text-white border-white hover:bg-white hover:text-black px-6 py-4 text-[10px] font-bold uppercase tracking-widest transition-all"
+                className="rounded-full bg-transparent text-white border-white hover:bg-white hover:text-black px-5 py-3 text-[9px] font-bold uppercase tracking-widest transition-all"
               >
                 Details
               </Button>
               <Button 
                 size="sm" 
-                className="rounded-full bg-white text-black hover:scale-105 px-6 py-4 text-[10px] font-bold uppercase tracking-widest transition-all border-none"
+                className="rounded-full bg-white text-black hover:scale-105 px-5 py-3 text-[9px] font-bold uppercase tracking-widest transition-all border-none"
                 style={{ backgroundColor: currentVariant.themeColor, color: '#000' }}
               >
-                Shop Now
+                Shop
               </Button>
             </div>
           </div>
@@ -137,9 +134,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Below the Fold Content - Starts after the sustained animation */}
+      {/* Below the Fold Content */}
       <div className="relative z-20 bg-background shadow-[0_-100px_200px_rgba(0,0,0,0.7)]">
-        <ProductAbout />
         
         <section id="ingredients" className="py-32 px-6">
           <div className="max-w-7xl mx-auto">

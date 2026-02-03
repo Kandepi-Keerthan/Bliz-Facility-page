@@ -19,14 +19,14 @@ export const LocationSection = () => {
             </div>
             
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Located at the heart of the glacial aquifers, our state-of-the-art bottling plant ensures that every drop of Bliz is packaged at the source to preserve peak freshness and mineral integrity.
+              Our Naduveerapattu facility is the cornerstone of our regional distribution, ensuring every bottle of Bliz reaches our customers with peak freshness and quality maintained from the source.
             </p>
 
             <div className="space-y-6">
               {[
-                { icon: <MapPin className="w-5 h-5" />, label: "Glacial Springs, North Region" },
-                { icon: <Factory className="w-5 h-5" />, label: "250,000 Sq. Ft. Eco-Facility" },
-                { icon: <Truck className="w-5 h-5" />, label: "Direct-to-Consumer Logistics" },
+                { icon: <MapPin className="w-5 h-5" />, label: "Anu Enterprise, Naduveerapattu, TN" },
+                { icon: <Factory className="w-5 h-5" />, label: "State-of-the-Art Distribution Hub" },
+                { icon: <Truck className="w-5 h-5" />, label: "Regional Logistics Excellence" },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-4 group">
                   <div className="w-10 h-10 rounded-full bg-primary/5 border border-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
@@ -39,9 +39,8 @@ export const LocationSection = () => {
           </div>
 
           <div className="lg:col-span-2 relative h-[500px] w-full rounded-[4rem] overflow-hidden border border-white/10 shadow-2xl group">
-            {/* Dark themed map iframe overlay/container */}
             <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3402.55134641!2d-118.2436849!3d34.0522342!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2c75dd415d241%3A0x1993466185800a74!2sLos%20Angeles%2C%20CA!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.674488688414!2d80.053255!3d12.928625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52f58e1d555555%3A0x7c7c7c7c7c7c7c7c!2sAnu%20Enterprise!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
               width="100%" 
               height="100%" 
               style={{ border: 0, filter: 'grayscale(1) invert(0.9) contrast(1.2)' }} 

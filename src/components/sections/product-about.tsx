@@ -44,7 +44,7 @@ export const ProductAbout = () => {
                   <div 
                     className={cn(
                       "group relative aspect-[4/5] overflow-hidden rounded-[4rem] border bg-card/50 backdrop-blur-sm p-8 flex flex-col items-center justify-between text-center transition-all duration-500 hover:shadow-2xl hover:border-primary/20",
-                      // Apply floating animation with different delays for a natural look
+                      // Subdued floating animation
                       index === 0 ? "animate-float" : index === 1 ? "animate-float [animation-delay:1s]" : "animate-float [animation-delay:2s]"
                     )}
                   >
@@ -57,13 +57,12 @@ export const ProductAbout = () => {
                       </p>
                     </div>
 
-                    <div className="relative w-full aspect-square transition-transform duration-700 group-hover:scale-110">
-                      <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div className="relative w-full aspect-square transition-transform duration-700 group-hover:scale-105">
                       <Image 
                         src={variantImages[index]?.imageUrl || "https://picsum.photos/seed/bottle/400/400"} 
                         alt={variant.name}
                         fill
-                        className="object-contain animate-spin-slow"
+                        className="object-contain"
                         data-ai-hint={variantImages[index]?.imageHint || "soda bottle"}
                       />
                     </div>
@@ -73,7 +72,7 @@ export const ProductAbout = () => {
                         {variant.description}
                       </p>
                       <div 
-                        className="w-12 h-1 mx-auto rounded-full opacity-30"
+                        className="w-12 h-1 mx-auto rounded-full opacity-20"
                         style={{ backgroundColor: variant.themeColor }}
                       />
                     </div>

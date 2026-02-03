@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-water",
-      "description": "Bliz BigStar Water Bottle Studio Shot",
-      "imageUrl": "https://images.unsplash.com/photo-1565151448704-33d96c51fff0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3YXRlciUyMGJvdHRsZSUyMHN0dWRpb3xlbnwwfHx8fDE3NzAxMjAwNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "water bottle studio"
+      "description": "Bliz BIGSTAR Crystal Clear Water Bottle",
+      "imageUrl": "https://images.unsplash.com/photo-1616118132534-381148898bb4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3YXRlciUyMGJvdHRsZXxlbnwwfHx8fDE3NzAxMjAzODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "water bottle"
     },
     {
       "id": "hero-grape",

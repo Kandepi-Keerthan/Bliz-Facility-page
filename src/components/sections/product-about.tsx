@@ -5,8 +5,6 @@ import React from 'react';
 import Image from 'next/image';
 import { VARIANTS } from '@/lib/constants';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Button } from '@/components/ui/button';
-import { Minus, Plus } from 'lucide-react';
 
 export const ProductAbout = () => {
   const variantImages = [
@@ -39,7 +37,7 @@ export const ProductAbout = () => {
 
               {/* Card Container - Using the blue radial gradient inspired by the image */}
               <div 
-                className="w-full mt-[-80px] pt-24 pb-10 px-8 rounded-[2.5rem] text-center shadow-2xl transition-all duration-500 flex flex-col items-center gap-6 bg-[radial-gradient(circle_at_center,_#b0f0ff_0%,_#0080ff_40%,_#003366_100%)] border border-white/20 relative overflow-hidden"
+                className="w-full mt-[-80px] pt-24 pb-12 px-8 rounded-[2.5rem] text-center shadow-2xl transition-all duration-500 flex flex-col items-center gap-4 bg-[radial-gradient(circle_at_center,_#b0f0ff_0%,_#0080ff_40%,_#003366_100%)] border border-white/20 relative overflow-hidden"
               >
                 {/* Subtle texture overlay to match image veining */}
                 <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
@@ -53,25 +51,8 @@ export const ProductAbout = () => {
                   </p>
                 </div>
 
-                <div className="text-2xl font-black text-white relative z-10 drop-shadow-sm">
+                <div className="text-3xl font-black text-white relative z-10 drop-shadow-sm mt-2">
                   {variant.price}
-                </div>
-
-                <div className="flex items-center justify-between w-full gap-4 relative z-10">
-                  <div className="flex items-center gap-2 text-white">
-                    <button className="p-1 hover:bg-white/20 rounded-full transition-colors">
-                      <Minus className="w-4 h-4" />
-                    </button>
-                    <span className="font-bold text-sm">1</span>
-                    <button className="p-1 hover:bg-white/20 rounded-full transition-colors">
-                      <Plus className="w-4 h-4" />
-                    </button>
-                  </div>
-                  <Button 
-                    className="flex-1 rounded-full bg-white text-black hover:bg-white/90 font-bold uppercase text-[10px] tracking-widest py-6 border-none shadow-lg transition-transform active:scale-95"
-                  >
-                    Add to Cart
-                  </Button>
                 </div>
               </div>
             </div>

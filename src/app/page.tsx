@@ -40,8 +40,6 @@ export default function Home() {
     setIsTransitioning(true);
     setTimeout(() => {
       setVariantIndex(newIndex);
-      // When switching variants, we might want to reset scroll or handle loading
-      // For this demo, we'll just swap sequences
       setIsTransitioning(false);
     }, 500);
   }, []);
@@ -70,47 +68,44 @@ export default function Home() {
         onLoaded={() => setTimeout(() => setIsLoading(false), 800)}
       />
 
-      {/* Hero Content Overlay */}
-      <section className="relative h-screen w-full flex items-center px-12 z-10 overflow-hidden">
-        {/* Left Side Content */}
+      {/* Hero Content Overlay - Centered Layout */}
+      <section className="relative h-screen w-full flex flex-col items-center justify-center px-6 z-10 overflow-hidden">
         <div className={cn(
-          "max-w-xl transition-all duration-700 transform",
-          isTransitioning ? "opacity-0 -translate-x-12" : "opacity-100 translate-x-0"
+          "max-w-4xl w-full flex flex-col items-center text-center transition-all duration-700 transform",
+          isTransitioning ? "opacity-0 translate-y-12 scale-95" : "opacity-100 translate-y-0 scale-100"
         )}>
-          <div className="space-y-1 mb-8">
-            <h1 className="text-[12rem] font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
+          <div className="space-y-4 mb-10">
+            <h1 className="text-7xl md:text-[14rem] font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
               {currentVariant.name}
             </h1>
-            <p className="text-xl uppercase tracking-[0.4em] font-light text-white/80">
+            <p className="text-sm md:text-xl uppercase tracking-[0.5em] font-light text-white/90">
               {currentVariant.subtitle}
             </p>
           </div>
           
-          <p className="text-lg text-white/70 leading-relaxed mb-10 max-w-md backdrop-blur-sm bg-black/5 p-4 rounded-xl">
+          <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-12 max-w-2xl backdrop-blur-md bg-black/20 p-6 rounded-[2rem] border border-white/10">
             {currentVariant.description}
           </p>
           
-          <div className="flex gap-4">
+          <div className="flex flex-col md:flex-row gap-6">
             <Button 
               size="lg" 
               variant="outline" 
               className="rounded-full bg-transparent text-white border-white border-2 hover:bg-white hover:text-black px-12 py-8 text-lg font-bold uppercase tracking-widest transition-all"
             >
-              Learn More
+              Explore Details
             </Button>
             <Button 
               size="lg" 
-              className="rounded-full bg-white text-black hover:bg-white/90 px-12 py-8 text-lg font-bold uppercase tracking-widest transition-all"
+              className="rounded-full bg-white text-black hover:scale-105 px-12 py-8 text-lg font-bold uppercase tracking-widest transition-all border-none"
               style={{ backgroundColor: currentVariant.themeColor, color: '#000' }}
             >
-              Add to Cart
+              Shop Now
             </Button>
           </div>
         </div>
 
-        {/* Center Area: Intentionally Empty to showcase background */}
-
-        {/* Variant Navigation (Right Side) */}
+        {/* Variant Navigation (Floating Right) */}
         {!isLoading && (
           <VariantNav 
             currentIndex={variantIndex}
@@ -122,33 +117,33 @@ export default function Home() {
         )}
 
         {/* Bottom Social Icons */}
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex gap-8 z-40">
-          <Twitter className="w-5 h-5 text-white/40 hover:text-white cursor-pointer transition-colors" />
-          <Instagram className="w-5 h-5 text-white/40 hover:text-white cursor-pointer transition-colors" />
-          <Facebook className="w-5 h-5 text-white/40 hover:text-white cursor-pointer transition-colors" />
+        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex gap-10 z-40">
+          <Twitter className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
+          <Instagram className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
+          <Facebook className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
         </div>
       </section>
 
       {/* Below the Fold Content */}
-      <div className="relative z-20 bg-background shadow-[0_-50px_100px_rgba(0,0,0,0.5)]">
+      <div className="relative z-20 bg-background shadow-[0_-100px_200px_rgba(0,0,0,0.7)]">
         <ProductAbout />
         
         <section id="ingredients" className="py-32 px-6">
           <div className="max-w-7xl mx-auto">
-            <div className="mb-16">
-              <h2 className="text-xs uppercase tracking-[0.5em] text-muted-foreground mb-4">Inside</h2>
-              <h3 className="text-5xl font-black tracking-tight">BETTER FUEL FOR<br/>BETTER MOMENTS.</h3>
+            <div className="mb-20 text-center">
+              <h2 className="text-xs uppercase tracking-[0.5em] text-muted-foreground mb-4">The Formula</h2>
+              <h3 className="text-6xl font-black tracking-tight leading-tight">PREMIUM FUEL FOR<br/>PEAK PERFORMANCE.</h3>
             </div>
             
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-3 gap-10">
               {[
-                { title: 'Prebiotic Fiber', desc: 'Sourced from chicory root to support your gut health and overall well-being.' },
-                { title: 'Electrolytes', desc: 'Critical minerals like potassium and magnesium to keep you hydrated and alert.' },
-                { title: 'Botanical Extracts', desc: 'Green tea and guarana for a smooth, natural energy lift without jitters.' },
+                { title: 'Prebiotic Fiber', desc: 'Sourced from organic chicory root to optimize gut health and long-term vitality.' },
+                { title: 'Electrolytes', desc: 'A precision blend of potassium and magnesium to maintain cellular hydration.' },
+                { title: 'Botanical Vitality', desc: 'Natural energy from green tea and guarana for sustained mental clarity.' },
               ].map((ing, i) => (
-                <div key={i} className="group p-10 rounded-[2.5rem] bg-secondary border border-transparent hover:border-primary/20 transition-all">
-                  <h4 className="text-2xl font-black mb-4 group-hover:translate-x-2 transition-transform">{ing.title}</h4>
-                  <p className="text-muted-foreground leading-relaxed">{ing.desc}</p>
+                <div key={i} className="group p-12 rounded-[3rem] bg-secondary/50 border border-border/50 hover:border-primary/20 transition-all hover:shadow-2xl">
+                  <h4 className="text-3xl font-black mb-6 group-hover:translate-x-2 transition-transform">{ing.title}</h4>
+                  <p className="text-muted-foreground text-lg leading-relaxed">{ing.desc}</p>
                 </div>
               ))}
             </div>
@@ -159,25 +154,25 @@ export default function Home() {
         
         <section id="reviews" className="py-32 px-6 bg-background">
           <div className="max-w-7xl mx-auto">
-             <div className="mb-16 text-center">
-              <h2 className="text-xs uppercase tracking-[0.5em] text-muted-foreground mb-4">Community</h2>
-              <h3 className="text-5xl font-black tracking-tight">VOTED BEST REFRESHMENT.</h3>
+             <div className="mb-20 text-center">
+              <h2 className="text-xs uppercase tracking-[0.5em] text-muted-foreground mb-4">Endorsements</h2>
+              <h3 className="text-6xl font-black tracking-tight">GLOBAL REFRESHMENT REDEFINED.</h3>
             </div>
             
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-3 gap-10">
               {[
                 { author: 'Sarah J.', text: 'Finally a soda that doesn\'t make me feel guilty. BigStar is my daily go-to!', rating: 5 },
                 { author: 'Mike D.', text: 'The grape flavor is incredible. Tastes just like my childhood but better ingredients.', rating: 5 },
                 { author: 'Elena R.', text: 'Perfect carbonation level. The packaging looks premium and fits my aesthetic.', rating: 4 },
               ].map((review, i) => (
-                <div key={i} className="bg-card p-12 rounded-[3rem] border shadow-sm">
-                  <div className="flex gap-1 mb-6">
+                <div key={i} className="bg-card p-12 rounded-[4rem] border shadow-xl hover:-translate-y-2 transition-transform">
+                  <div className="flex gap-2 mb-8">
                     {Array.from({ length: 5 }).map((_, star) => (
-                      <div key={star} className={cn("w-4 h-4 rounded-full", star < review.rating ? "bg-primary" : "bg-muted")} />
+                      <div key={star} className={cn("w-5 h-5 rounded-full", star < review.rating ? "bg-primary" : "bg-muted")} />
                     ))}
                   </div>
-                  <p className="text-xl font-medium leading-relaxed mb-8 italic">"{review.text}"</p>
-                  <p className="text-xs uppercase tracking-widest font-black">— {review.author}</p>
+                  <p className="text-2xl font-medium leading-relaxed mb-10 italic">"{review.text}"</p>
+                  <p className="text-sm uppercase tracking-[0.2em] font-black opacity-60">— {review.author}</p>
                 </div>
               ))}
             </div>
@@ -186,20 +181,20 @@ export default function Home() {
 
         <FAQSection />
 
-        <section id="contact" className="py-32 bg-primary text-primary-foreground px-6 rounded-t-[5rem]">
-          <div className="max-w-4xl mx-auto text-center space-y-12">
-            <h3 className="text-7xl font-black tracking-tighter leading-none">JOIN THE BLIZ<br/>REVOLUTION.</h3>
-            <p className="text-xl opacity-80 max-w-2xl mx-auto">
-              Subscribe to get 15% off your first order and stay updated on our latest limited edition drops.
+        <section id="contact" className="py-40 bg-primary text-primary-foreground px-6 rounded-t-[8rem]">
+          <div className="max-w-4xl mx-auto text-center space-y-16">
+            <h3 className="text-7xl md:text-9xl font-black tracking-tighter leading-none">JOIN THE<br/>REVOLUTION.</h3>
+            <p className="text-2xl opacity-70 max-w-2xl mx-auto font-light">
+              Experience exclusive drops and sustainable hydration. Get 15% off your first subscription.
             </p>
-            <div className="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
+            <div className="flex flex-col md:flex-row gap-6 max-w-xl mx-auto">
               <input 
                 type="email" 
-                placeholder="YOUR EMAIL" 
-                className="flex-1 bg-transparent border-b-2 border-primary-foreground/30 py-4 px-2 focus:border-primary-foreground outline-none text-xl font-bold placeholder:text-primary-foreground/30"
+                placeholder="ENTER YOUR EMAIL" 
+                className="flex-1 bg-transparent border-b-2 border-primary-foreground/20 py-6 px-4 focus:border-primary-foreground outline-none text-2xl font-bold placeholder:text-primary-foreground/20 transition-colors"
               />
-              <Button size="lg" variant="secondary" className="rounded-full px-12 py-8 text-lg font-black uppercase tracking-widest">
-                SUBSCRIBE
+              <Button size="lg" variant="secondary" className="rounded-full px-16 py-10 text-xl font-black uppercase tracking-widest hover:scale-105 transition-transform">
+                JOIN NOW
               </Button>
             </div>
           </div>

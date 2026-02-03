@@ -3,19 +3,12 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { 
-  Carousel, 
-  CarouselContent, 
-  CarouselItem, 
-  CarouselNext, 
-  CarouselPrevious 
-} from '@/components/ui/carousel';
 import { VARIANTS } from '@/lib/constants';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { Minus, Plus } from 'lucide-react';
 
 export const ProductAbout = () => {
-  // Map placeholders to variants for visual consistency
   const variantImages = [
     PlaceHolderImages.find(img => img.id === 'hero-water'),
     PlaceHolderImages.find(img => img.id === 'hero-grape'),
@@ -23,69 +16,64 @@ export const ProductAbout = () => {
   ];
 
   return (
-    <section id="product" className="py-32 px-6 overflow-hidden">
-      <div className="max-w-7xl mx-auto space-y-20">
+    <section id="product" className="py-32 px-6">
+      <div className="max-w-7xl mx-auto space-y-24">
         <div className="text-center space-y-4">
           <h2 className="text-xs uppercase tracking-[0.5em] text-muted-foreground">The Collection</h2>
           <h3 className="text-5xl font-black tracking-tight leading-none">CRAFTED FOR QUALITY.</h3>
         </div>
 
-        <div className="relative px-12">
-          <Carousel
-            opts={{
-              align: "start",
-              loop: true,
-            }}
-            className="w-full"
-          >
-            <CarouselContent className="-ml-4">
-              {VARIANTS.map((variant, index) => (
-                <CarouselItem key={variant.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
-                  <div 
-                    className={cn(
-                      "group relative aspect-[4/5] overflow-hidden rounded-[4rem] border bg-card/50 backdrop-blur-sm p-8 flex flex-col items-center justify-between text-center transition-all duration-500 hover:shadow-2xl hover:border-primary/20",
-                      // Subdued floating animation
-                      index === 0 ? "animate-float" : index === 1 ? "animate-float [animation-delay:1s]" : "animate-float [animation-delay:2s]"
-                    )}
-                  >
-                    <div className="space-y-2">
-                      <h4 className="text-2xl font-black tracking-tighter" style={{ color: variant.themeColor }}>
-                        {variant.name}
-                      </h4>
-                      <p className="text-[10px] uppercase tracking-widest font-bold opacity-40">
-                        {variant.subtitle}
-                      </p>
-                    </div>
+        <div className="grid md:grid-cols-3 gap-12 lg:gap-20">
+          {VARIANTS.map((variant, index) => (
+            <div key={variant.id} className="group relative flex flex-col items-center">
+              {/* Product Image - Pops up on hover */}
+              <div className="relative z-10 w-48 h-64 md:w-56 md:h-72 transition-all duration-500 ease-out transform group-hover:-translate-y-16 group-hover:scale-110">
+                <Image 
+                  src={variantImages[index]?.imageUrl || "https://picsum.photos/seed/bottle/400/400"} 
+                  alt={variant.name}
+                  fill
+                  className="object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.3)]"
+                  data-ai-hint={variantImages[index]?.imageHint || "soda bottle"}
+                />
+              </div>
 
-                    <div className="relative w-full aspect-square transition-transform duration-700 group-hover:scale-105">
-                      <Image 
-                        src={variantImages[index]?.imageUrl || "https://picsum.photos/seed/bottle/400/400"} 
-                        alt={variant.name}
-                        fill
-                        className="object-contain"
-                        data-ai-hint={variantImages[index]?.imageHint || "soda bottle"}
-                      />
-                    </div>
+              {/* Card Container */}
+              <div 
+                className="w-full mt-[-80px] pt-24 pb-10 px-8 rounded-[2.5rem] text-center shadow-xl transition-all duration-500 flex flex-col items-center gap-6"
+                style={{ backgroundColor: variant.themeColor }}
+              >
+                <div className="space-y-2">
+                  <h4 className="text-2xl font-black tracking-tight text-white drop-shadow-sm">
+                    {variant.name}
+                  </h4>
+                  <p className="text-[10px] text-white/80 leading-relaxed px-2 font-medium">
+                    {variant.description}
+                  </p>
+                </div>
 
-                    <div className="space-y-4">
-                      <p className="text-xs text-muted-foreground line-clamp-2 px-4">
-                        {variant.description}
-                      </p>
-                      <div 
-                        className="w-12 h-1 mx-auto rounded-full opacity-20"
-                        style={{ backgroundColor: variant.themeColor }}
-                      />
-                    </div>
+                <div className="text-2xl font-black text-white">
+                  {variant.price}
+                </div>
+
+                <div className="flex items-center justify-between w-full gap-4">
+                  <div className="flex items-center gap-2 text-white">
+                    <button className="p-1 hover:bg-white/20 rounded-full transition-colors">
+                      <Minus className="w-4 h-4" />
+                    </button>
+                    <span className="font-bold text-sm">1</span>
+                    <button className="p-1 hover:bg-white/20 rounded-full transition-colors">
+                      <Plus className="w-4 h-4" />
+                    </button>
                   </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            
-            <div className="absolute top-1/2 -translate-y-1/2 -left-4 w-full flex justify-between pointer-events-none">
-              <CarouselPrevious className="pointer-events-auto h-12 w-12 rounded-full bg-background/80 border-2 border-primary/10 hover:bg-primary hover:text-primary-foreground transition-all" />
-              <CarouselNext className="pointer-events-auto h-12 w-12 rounded-full bg-background/80 border-2 border-primary/10 hover:bg-primary hover:text-primary-foreground transition-all" />
+                  <Button 
+                    className="flex-1 rounded-full bg-white text-black hover:bg-white/90 font-bold uppercase text-[10px] tracking-widest py-6 border-none shadow-lg"
+                  >
+                    Add to Cart
+                  </Button>
+                </div>
+              </div>
             </div>
-          </Carousel>
+          ))}
         </div>
       </div>
     </section>

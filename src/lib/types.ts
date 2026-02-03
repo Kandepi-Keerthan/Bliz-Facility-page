@@ -8,6 +8,7 @@ export interface DrinkVariant {
   mode: 'light' | 'dark';
   frameCount: number;
   sequenceUrlPattern: string; // e.g., "https://.../frame_{index}.jpg"
+  price: string;
 }
 
 export interface Review {

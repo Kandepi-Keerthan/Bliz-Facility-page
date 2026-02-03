@@ -37,25 +37,27 @@ export const ProductAbout = () => {
                 />
               </div>
 
-              {/* Card Container */}
+              {/* Card Container - Using the blue radial gradient inspired by the image */}
               <div 
-                className="w-full mt-[-80px] pt-24 pb-10 px-8 rounded-[2.5rem] text-center shadow-xl transition-all duration-500 flex flex-col items-center gap-6"
-                style={{ backgroundColor: variant.themeColor }}
+                className="w-full mt-[-80px] pt-24 pb-10 px-8 rounded-[2.5rem] text-center shadow-2xl transition-all duration-500 flex flex-col items-center gap-6 bg-[radial-gradient(circle_at_center,_#b0f0ff_0%,_#0080ff_40%,_#003366_100%)] border border-white/20 relative overflow-hidden"
               >
-                <div className="space-y-2">
-                  <h4 className="text-2xl font-black tracking-tight text-white drop-shadow-sm">
+                {/* Subtle texture overlay to match image veining */}
+                <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
+                
+                <div className="space-y-2 relative z-10">
+                  <h4 className="text-2xl font-black tracking-tight text-white drop-shadow-md">
                     {variant.name}
                   </h4>
-                  <p className="text-[10px] text-white/80 leading-relaxed px-2 font-medium">
+                  <p className="text-[10px] text-white/90 leading-relaxed px-2 font-medium">
                     {variant.description}
                   </p>
                 </div>
 
-                <div className="text-2xl font-black text-white">
+                <div className="text-2xl font-black text-white relative z-10 drop-shadow-sm">
                   {variant.price}
                 </div>
 
-                <div className="flex items-center justify-between w-full gap-4">
+                <div className="flex items-center justify-between w-full gap-4 relative z-10">
                   <div className="flex items-center gap-2 text-white">
                     <button className="p-1 hover:bg-white/20 rounded-full transition-colors">
                       <Minus className="w-4 h-4" />
@@ -66,7 +68,7 @@ export const ProductAbout = () => {
                     </button>
                   </div>
                   <Button 
-                    className="flex-1 rounded-full bg-white text-black hover:bg-white/90 font-bold uppercase text-[10px] tracking-widest py-6 border-none shadow-lg"
+                    className="flex-1 rounded-full bg-white text-black hover:bg-white/90 font-bold uppercase text-[10px] tracking-widest py-6 border-none shadow-lg transition-transform active:scale-95"
                   >
                     Add to Cart
                   </Button>

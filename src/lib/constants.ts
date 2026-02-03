@@ -40,20 +40,20 @@ export const VARIANTS: DrinkVariant[] = [
 export const REVIEWS: Review[] = [
   { 
     id: 'r1', 
-    author: 'Sarah J.', 
-    text: 'The purity of BigStar is unmatched. It\'s the only water that feels truly refreshing after my morning run.', 
+    author: 'Arun Kumar', 
+    text: 'The purity of BigStar is unmatched. It\'s the only water that feels truly refreshing after my morning run in Chennai.', 
     rating: 5 
   },
   { 
     id: 'r2', 
-    author: 'Mike D.', 
-    text: 'Crisp, clean, and perfectly balanced. You can really taste the difference in the purity of the source.', 
+    author: 'Deepika M.', 
+    text: 'Crisp, clean, and perfectly balanced. You can really taste the difference in the purity of the source. Highly recommended!', 
     rating: 5 
   },
   { 
     id: 'r3', 
-    author: 'Elena R.', 
-    text: 'The absolute clarity of the water and the premium feel of the packaging makes this my favorite hydration choice.', 
+    author: 'Karthik Raja', 
+    text: 'The absolute clarity of the water and the premium feel of the packaging makes this my favorite hydration choice for the family.', 
     rating: 5 
   },
 ];

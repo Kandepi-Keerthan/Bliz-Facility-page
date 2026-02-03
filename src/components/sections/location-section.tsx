@@ -19,20 +19,29 @@ export const LocationSection = () => {
             </div>
             
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Our Naduveerapattu facility is the cornerstone of our regional distribution, ensuring every bottle of Bliz reaches our customers with peak freshness and quality maintained from the source.
+              Located in the heart of Tamil Nadu, our K.H.R Gardens facility represents the pinnacle of sustainable distribution, bringing pristine Bliz hydration to the region.
             </p>
 
             <div className="space-y-6">
               {[
-                { icon: <MapPin className="w-5 h-5" />, label: "Anu Enterprise, Naduveerapattu, TN" },
-                { icon: <Factory className="w-5 h-5" />, label: "State-of-the-Art Distribution Hub" },
-                { icon: <Truck className="w-5 h-5" />, label: "Regional Logistics Excellence" },
+                { 
+                  icon: <MapPin className="w-5 h-5" />, 
+                  label: "2/83 K.H.R Gardens, Somangalam, TN 600133" 
+                },
+                { 
+                  icon: <Factory className="w-5 h-5" />, 
+                  label: "Advanced Hydration Logistics Hub" 
+                },
+                { 
+                  icon: <Truck className="w-5 h-5" />, 
+                  label: "Chennai Regional Distribution" 
+                },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-4 group">
                   <div className="w-10 h-10 rounded-full bg-primary/5 border border-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
                     {item.icon}
                   </div>
-                  <span className="font-bold tracking-tight">{item.label}</span>
+                  <span className="font-bold tracking-tight text-sm md:text-base">{item.label}</span>
                 </div>
               ))}
             </div>

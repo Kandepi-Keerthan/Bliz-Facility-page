@@ -77,35 +77,35 @@ export default function Home() {
       <section className="relative h-[150vh] w-full z-10">
         <div className="sticky top-0 h-screen w-full flex flex-col justify-center px-6 md:px-24 overflow-hidden">
           <div className={cn(
-            "max-w-2xl w-full flex flex-col items-start text-left transition-all duration-700 transform",
+            "max-w-xl w-full flex flex-col items-start text-left transition-all duration-700 transform",
             isTransitioning ? "opacity-0 -translate-x-12 scale-95" : "opacity-100 translate-x-0 scale-100",
             // Fade out the hero text as we scroll towards the next section
             scrollProgress > 0.6 ? "opacity-0 translate-y-[-20px]" : "opacity-100 translate-y-0"
           )}>
-            <div className="space-y-4 mb-8">
-              <h1 className="text-8xl md:text-[10rem] font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
+            <div className="space-y-2 mb-6">
+              <h1 className="text-5xl md:text-7xl font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
                 {currentVariant.name}
               </h1>
-              <p className="text-sm md:text-xl uppercase tracking-[0.5em] font-light text-white/90">
+              <p className="text-[10px] md:text-xs uppercase tracking-[0.4em] font-black text-white/70">
                 {currentVariant.subtitle}
               </p>
             </div>
             
-            <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-12 max-w-lg backdrop-blur-md bg-black/20 p-8 rounded-[2rem] border border-white/10">
+            <p className="text-sm md:text-base text-white/80 leading-relaxed mb-8 max-w-sm backdrop-blur-md bg-black/20 p-5 rounded-[1.5rem] border border-white/10">
               {currentVariant.description}
             </p>
             
-            <div className="flex flex-col md:flex-row gap-6">
+            <div className="flex flex-col md:flex-row gap-4">
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="rounded-full bg-transparent text-white border-white border-2 hover:bg-white hover:text-black px-12 py-8 text-lg font-bold uppercase tracking-widest transition-all"
+                className="rounded-full bg-transparent text-white border-white border-2 hover:bg-white hover:text-black px-8 py-6 text-sm font-bold uppercase tracking-widest transition-all"
               >
-                Explore Details
+                Details
               </Button>
               <Button 
                 size="lg" 
-                className="rounded-full bg-white text-black hover:scale-105 px-12 py-8 text-lg font-bold uppercase tracking-widest transition-all border-none"
+                className="rounded-full bg-white text-black hover:scale-105 px-8 py-6 text-sm font-bold uppercase tracking-widest transition-all border-none"
                 style={{ backgroundColor: currentVariant.themeColor, color: '#000' }}
               >
                 Shop Now
@@ -134,9 +134,9 @@ export default function Home() {
             "absolute bottom-12 left-12 flex gap-10 z-40 transition-opacity duration-500",
             scrollProgress > 0.8 ? "opacity-0" : "opacity-100"
           )}>
-            <Twitter className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
-            <Instagram className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
-            <Facebook className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
+            <Twitter className="w-5 h-5 text-white/50 hover:text-white cursor-pointer transition-colors" />
+            <Instagram className="w-5 h-5 text-white/50 hover:text-white cursor-pointer transition-colors" />
+            <Facebook className="w-5 h-5 text-white/50 hover:text-white cursor-pointer transition-colors" />
           </div>
         </div>
       </section>

@@ -39,21 +39,23 @@ export const Navbar = () => {
       scrolled ? "bg-background/80 backdrop-blur-lg border-b py-3" : "bg-transparent"
     )}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <a href="#" className="text-2xl font-black tracking-tighter">BLIZ</a>
+        <a href="#" className="text-3xl font-black tracking-tighter hover:opacity-80 transition-opacity">BLIZ</a>
         
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="hidden md:flex items-center space-x-10">
           {navLinks.map((link) => (
             <a 
               key={link.name} 
               href={link.href}
-              className="text-xs uppercase tracking-widest font-medium hover:text-primary transition-colors"
+              className="text-[10px] uppercase tracking-[0.25em] font-bold text-foreground/80 hover:text-primary transition-all"
             >
               {link.name}
             </a>
           ))}
-          <Button variant="ghost" size="icon" onClick={toggleTheme} className="rounded-full">
-            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </Button>
+          <div className="flex items-center gap-2 pl-4 border-l border-border/50">
+            <Button variant="ghost" size="icon" onClick={toggleTheme} className="rounded-full w-9 h-9">
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </Button>
+          </div>
         </div>
 
         <div className="md:hidden flex items-center gap-4">
@@ -68,13 +70,13 @@ export const Navbar = () => {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-background border-b p-6 flex flex-col space-y-4 animate-in slide-in-from-top duration-300">
+        <div className="md:hidden absolute top-full left-0 w-full bg-background border-b p-8 flex flex-col space-y-6 animate-in slide-in-from-top duration-300 shadow-2xl">
           {navLinks.map((link) => (
             <a 
               key={link.name} 
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="text-lg font-bold uppercase tracking-widest"
+              className="text-xl font-black uppercase tracking-[0.1em] border-b border-border pb-2"
             >
               {link.name}
             </a>

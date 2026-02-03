@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -39,7 +38,10 @@ export const Navbar = () => {
       scrolled ? "bg-background/80 backdrop-blur-lg border-b py-3" : "bg-transparent"
     )}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <a href="#" className="text-3xl font-black tracking-tighter hover:opacity-80 transition-opacity">BLIZ</a>
+        <a href="#" className="flex flex-col hover:opacity-80 transition-opacity">
+          <span className="text-3xl font-black tracking-tighter leading-none">BLIZ</span>
+          <span className="text-[8px] uppercase tracking-[0.2em] font-bold opacity-60 ml-0.5">by Anu Enterprises</span>
+        </a>
         
         <div className="hidden md:flex items-center space-x-10">
           {navLinks.map((link) => (

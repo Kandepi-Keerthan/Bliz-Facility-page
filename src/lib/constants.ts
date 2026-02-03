@@ -41,19 +41,19 @@ export const REVIEWS: Review[] = [
   { 
     id: 'r1', 
     author: 'Arun Kumar', 
-    text: 'The purity of BigStar is unmatched. It\'s the only water that feels truly refreshing after my morning run in Chennai.', 
+    text: 'The purity of BigStar is unmatched. It\'s the only water that feels truly refreshing after a long day in the Chennai heat.', 
     rating: 5 
   },
   { 
     id: 'r2', 
     author: 'Deepika M.', 
-    text: 'Crisp, clean, and perfectly balanced. You can really taste the difference in the purity of the source. Highly recommended!', 
+    text: 'As someone from Somangalam, seeing such a high-quality facility in our area is great. The water is crisp and perfectly balanced.', 
     rating: 5 
   },
   { 
     id: 'r3', 
     author: 'Karthik Raja', 
-    text: 'The absolute clarity of the water and the premium feel of the packaging makes this my favorite hydration choice for the family.', 
+    text: 'We\'ve tried many brands across Tamil Nadu, but Bliz BigStar is the most consistent in quality. My family trusts it completely for daily hydration.', 
     rating: 5 
   },
 ];

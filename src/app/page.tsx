@@ -68,14 +68,14 @@ export default function Home() {
         onLoaded={() => setTimeout(() => setIsLoading(false), 800)}
       />
 
-      {/* Hero Content Overlay - Centered Layout */}
-      <section className="relative h-screen w-full flex flex-col items-center justify-center px-6 z-10 overflow-hidden">
+      {/* Hero Content Overlay - Reverted to Left-Aligned Layout */}
+      <section className="relative h-screen w-full flex flex-col justify-center px-6 md:px-24 z-10 overflow-hidden">
         <div className={cn(
-          "max-w-4xl w-full flex flex-col items-center text-center transition-all duration-700 transform",
-          isTransitioning ? "opacity-0 translate-y-12 scale-95" : "opacity-100 translate-y-0 scale-100"
+          "max-w-2xl w-full flex flex-col items-start text-left transition-all duration-700 transform",
+          isTransitioning ? "opacity-0 -translate-x-12 scale-95" : "opacity-100 translate-x-0 scale-100"
         )}>
-          <div className="space-y-4 mb-10">
-            <h1 className="text-7xl md:text-[14rem] font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+          <div className="space-y-4 mb-8">
+            <h1 className="text-8xl md:text-[10rem] font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
               {currentVariant.name}
             </h1>
             <p className="text-sm md:text-xl uppercase tracking-[0.5em] font-light text-white/90">
@@ -83,7 +83,7 @@ export default function Home() {
             </p>
           </div>
           
-          <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-12 max-w-2xl backdrop-blur-md bg-black/20 p-6 rounded-[2rem] border border-white/10">
+          <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-12 max-w-lg backdrop-blur-md bg-black/20 p-8 rounded-[2rem] border border-white/10">
             {currentVariant.description}
           </p>
           
@@ -117,7 +117,7 @@ export default function Home() {
         )}
 
         {/* Bottom Social Icons */}
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex gap-10 z-40">
+        <div className="absolute bottom-12 left-12 flex gap-10 z-40">
           <Twitter className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
           <Instagram className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
           <Facebook className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
@@ -205,3 +205,4 @@ export default function Home() {
     </div>
   );
 }
+

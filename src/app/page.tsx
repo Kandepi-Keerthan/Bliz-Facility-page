@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useCallback } from 'react';
@@ -79,34 +78,13 @@ export default function Home() {
             isTransitioning ? "opacity-0 -translate-x-12 scale-95" : "opacity-100 translate-x-0 scale-100",
             scrollProgress > 0.6 ? "opacity-0 translate-y-[-20px] pointer-events-none" : "opacity-100 translate-y-0"
           )}>
-            <div className="space-y-1 mb-4">
-              <h1 className="text-2xl md:text-3xl font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
-                {currentVariant.name}
+            <div className="space-y-1">
+              <h1 className="text-4xl md:text-6xl font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
+                BLIZ BIGSTAR
               </h1>
-              <p className="text-[7px] uppercase tracking-[0.4em] font-black text-white/70">
-                {currentVariant.subtitle}
+              <p className="text-[10px] md:text-xs uppercase tracking-[0.5em] font-black text-white/70">
+                Packaged drinking water
               </p>
-            </div>
-            
-            <p className="text-[10px] text-white/80 leading-relaxed mb-6 max-w-[200px] backdrop-blur-md bg-black/10 p-4 rounded-[1rem] border border-white/10">
-              {currentVariant.description}
-            </p>
-            
-            <div className="flex gap-3">
-              <Button 
-                size="sm" 
-                variant="outline" 
-                className="rounded-full bg-transparent text-white border-white hover:bg-white hover:text-black px-4 py-2 text-[8px] font-bold uppercase tracking-widest transition-all"
-              >
-                Details
-              </Button>
-              <Button 
-                size="sm" 
-                className="rounded-full bg-white text-black hover:scale-105 px-4 py-2 text-[8px] font-bold uppercase tracking-widest transition-all border-none"
-                style={{ backgroundColor: currentVariant.themeColor, color: '#000' }}
-              >
-                Shop
-              </Button>
             </div>
           </div>
 

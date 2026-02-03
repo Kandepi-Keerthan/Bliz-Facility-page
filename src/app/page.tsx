@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useCallback } from 'react';
@@ -12,6 +11,7 @@ import { Twitter, Instagram, Facebook, Droplets, ShieldCheck, Zap } from 'lucide
 import { cn } from '@/lib/utils';
 import { NutritionFacts } from '@/components/sections/nutrition-facts';
 import { FAQSection } from '@/components/sections/faq-section';
+import { LocationSection } from '@/components/sections/location-section';
 import { Footer } from '@/components/footer';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -191,7 +191,7 @@ export default function Home() {
                 <div className="absolute -inset-4 bg-primary/20 rounded-[4rem] blur-3xl group-hover:bg-primary/30 transition-all duration-1000 opacity-20" />
                 <div className="relative aspect-[4/5] w-full rounded-[4rem] overflow-hidden border border-white/10 shadow-2xl">
                    <Image 
-                    src={PlaceHolderImages.find(img => img.id === 'hero-water')?.imageUrl || ""} 
+                    src="https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/Whisk_612d240d3513d4eab774c429ed75ea5bdr%20(1).png" 
                     alt="The BigStar Bottle"
                     fill
                     className="object-cover scale-100 group-hover:scale-105 transition-transform duration-700"
@@ -208,6 +208,8 @@ export default function Home() {
         </section>
 
         <NutritionFacts />
+        
+        <LocationSection />
         
         <section id="reviews" className="py-32 px-6 bg-background">
           <div className="max-w-7xl mx-auto">

@@ -26,10 +26,15 @@ export default function Home() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // We only want the parallax to work within the first screen height
-      const progress = window.scrollY / window.innerHeight;
+      // Extended flow: Animation now completes over 1.5x the screen height
+      // This makes the transition into the next section feel more integrated
+      const viewportHeight = window.innerHeight;
+      const progress = window.scrollY / (viewportHeight * 1.5);
+      
       if (progress <= 1) {
         setScrollProgress(progress);
+      } else {
+        setScrollProgress(1);
       }
     };
     window.addEventListener('scroll', handleScroll);
@@ -68,59 +73,71 @@ export default function Home() {
         onLoaded={() => setTimeout(() => setIsLoading(false), 800)}
       />
 
-      {/* Hero Content Overlay - Reverted to Left-Aligned Layout */}
-      <section className="relative h-screen w-full flex flex-col justify-center px-6 md:px-24 z-10 overflow-hidden">
-        <div className={cn(
-          "max-w-2xl w-full flex flex-col items-start text-left transition-all duration-700 transform",
-          isTransitioning ? "opacity-0 -translate-x-12 scale-95" : "opacity-100 translate-x-0 scale-100"
-        )}>
-          <div className="space-y-4 mb-8">
-            <h1 className="text-8xl md:text-[10rem] font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
-              {currentVariant.name}
-            </h1>
-            <p className="text-sm md:text-xl uppercase tracking-[0.5em] font-light text-white/90">
-              {currentVariant.subtitle}
+      {/* Hero Section with Extended Scroll Flow */}
+      <section className="relative h-[150vh] w-full z-10">
+        <div className="sticky top-0 h-screen w-full flex flex-col justify-center px-6 md:px-24 overflow-hidden">
+          <div className={cn(
+            "max-w-2xl w-full flex flex-col items-start text-left transition-all duration-700 transform",
+            isTransitioning ? "opacity-0 -translate-x-12 scale-95" : "opacity-100 translate-x-0 scale-100",
+            // Fade out the hero text as we scroll towards the next section
+            scrollProgress > 0.6 ? "opacity-0 translate-y-[-20px]" : "opacity-100 translate-y-0"
+          )}>
+            <div className="space-y-4 mb-8">
+              <h1 className="text-8xl md:text-[10rem] font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
+                {currentVariant.name}
+              </h1>
+              <p className="text-sm md:text-xl uppercase tracking-[0.5em] font-light text-white/90">
+                {currentVariant.subtitle}
+              </p>
+            </div>
+            
+            <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-12 max-w-lg backdrop-blur-md bg-black/20 p-8 rounded-[2rem] border border-white/10">
+              {currentVariant.description}
             </p>
+            
+            <div className="flex flex-col md:flex-row gap-6">
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="rounded-full bg-transparent text-white border-white border-2 hover:bg-white hover:text-black px-12 py-8 text-lg font-bold uppercase tracking-widest transition-all"
+              >
+                Explore Details
+              </Button>
+              <Button 
+                size="lg" 
+                className="rounded-full bg-white text-black hover:scale-105 px-12 py-8 text-lg font-bold uppercase tracking-widest transition-all border-none"
+                style={{ backgroundColor: currentVariant.themeColor, color: '#000' }}
+              >
+                Shop Now
+              </Button>
+            </div>
           </div>
-          
-          <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-12 max-w-lg backdrop-blur-md bg-black/20 p-8 rounded-[2rem] border border-white/10">
-            {currentVariant.description}
-          </p>
-          
-          <div className="flex flex-col md:flex-row gap-6">
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="rounded-full bg-transparent text-white border-white border-2 hover:bg-white hover:text-black px-12 py-8 text-lg font-bold uppercase tracking-widest transition-all"
-            >
-              Explore Details
-            </Button>
-            <Button 
-              size="lg" 
-              className="rounded-full bg-white text-black hover:scale-105 px-12 py-8 text-lg font-bold uppercase tracking-widest transition-all border-none"
-              style={{ backgroundColor: currentVariant.themeColor, color: '#000' }}
-            >
-              Shop Now
-            </Button>
+
+          {/* Variant Navigation (Floating Right) */}
+          {!isLoading && (
+            <div className={cn(
+              "transition-opacity duration-500",
+              scrollProgress > 0.6 ? "opacity-0 pointer-events-none" : "opacity-100"
+            )}>
+              <VariantNav 
+                currentIndex={variantIndex}
+                total={VARIANTS.length}
+                onNext={nextVariant}
+                onPrev={prevVariant}
+                themeColor={currentVariant.themeColor}
+              />
+            </div>
+          )}
+
+          {/* Bottom Social Icons */}
+          <div className={cn(
+            "absolute bottom-12 left-12 flex gap-10 z-40 transition-opacity duration-500",
+            scrollProgress > 0.8 ? "opacity-0" : "opacity-100"
+          )}>
+            <Twitter className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
+            <Instagram className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
+            <Facebook className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
           </div>
-        </div>
-
-        {/* Variant Navigation (Floating Right) */}
-        {!isLoading && (
-          <VariantNav 
-            currentIndex={variantIndex}
-            total={VARIANTS.length}
-            onNext={nextVariant}
-            onPrev={prevVariant}
-            themeColor={currentVariant.themeColor}
-          />
-        )}
-
-        {/* Bottom Social Icons */}
-        <div className="absolute bottom-12 left-12 flex gap-10 z-40">
-          <Twitter className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
-          <Instagram className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
-          <Facebook className="w-6 h-6 text-white/50 hover:text-white cursor-pointer transition-colors" />
         </div>
       </section>
 
@@ -205,4 +222,3 @@ export default function Home() {
     </div>
   );
 }
-

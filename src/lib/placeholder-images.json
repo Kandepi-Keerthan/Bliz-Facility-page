@@ -9,19 +9,19 @@
     {
       "id": "hero-grape",
       "description": "Andy Grape Soda Can with Grapes",
-      "imageUrl": "https://images.unsplash.com/photo-1746559882846-7bcea6697a88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncmFwZSUyMHNvZGElMjBjYW58ZW58MHx8fHwxNzcwMTIwMDYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1746559882846-7bcea6697a88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncmFwZSUyMHNvZGElMjBjYW58ZW58MHw8fHwxNzcwMTIwMDYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "grape soda can"
     },
     {
       "id": "hero-cherry",
       "description": "Cherry Cola Can Studio Shot",
-      "imageUrl": "https://images.unsplash.com/photo-1667924597953-1aa15039da56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaGVycnklMjBjb2xhJTIwc29kYXxlbnwwfHx8fDE3NzAxMjAwNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1667924597953-1aa15039da56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaGVycnklMjBjb2xhJTIwc29kYXxlbnwwfHx8fDE3NzA0ODMxMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "cherry cola soda"
     },
     {
       "id": "product-about",
       "description": "Close up of fizzy drink bubbles",
-      "imageUrl": "https://images.unsplash.com/photo-1603569239784-0a4b159fa3dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzb2RhJTIwYnViYmxlc3xlbnwwfHx8fDE3NzAxMjAwNjIsMA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1603569239784-0a4b159fa3dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzb2RhJTIwYnViYmxlc3xlbnwwfHx8fDE3NzA0ODMxMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "soda bubbles"
     },
     {
@@ -32,14 +32,14 @@
     },
     {
       "id": "food-license",
-      "description": "Food Safety License Logo",
-      "imageUrl": "https://images.unsplash.com/photo-1742691857261-b3e7335cee10?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxxdWFsaXR5JTIwc2VhbHxlbnwwfHx8fDE3NzA0ODMxMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "FSSAI Food Safety License Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1759563874671-663a007d1441?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxxdWFsaXR5JTIwc2VhbHxlbnwwfHx8fDE3NzA0ODMxMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "quality seal"
     },
     {
       "id": "isi-mark",
       "description": "ISI Certification Mark",
-      "imageUrl": "https://images.unsplash.com/photo-1759693834549-ff197ef70bc3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzYWZldHklMjBtYXJrfGVufDB8fHx8MTc3MDQ4MzEyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1662107020793-0a3e6d5f309f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzYWZldHklMjBtYXJrfGVufDB8fHx8MTc3MDQ4MzEyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "safety mark"
     }
   ]

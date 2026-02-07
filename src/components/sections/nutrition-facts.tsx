@@ -52,35 +52,35 @@ export const NutritionFacts = () => {
           <div className="flex flex-col items-center gap-12">
             <div className="space-y-4 text-center">
               <p className="text-xs uppercase tracking-[0.3em] font-black text-muted-foreground">Regulatory Compliance</p>
-              <div className="flex gap-8 items-center justify-center">
+              <div className="flex gap-12 items-center justify-center">
                 <div className="relative w-32 h-32 opacity-80 hover:opacity-100 transition-opacity">
                   {foodLicense?.imageUrl && (
                     <Image 
                       src={foodLicense.imageUrl} 
-                      alt="Food License"
+                      alt="FSSAI Certified"
                       fill
                       className="object-contain grayscale invert brightness-200"
                       data-ai-hint="quality seal"
                     />
                   )}
-                  <p className="absolute -bottom-6 w-full text-[10px] font-black tracking-widest text-center">FSSAI CERTIFIED</p>
+                  <p className="absolute -bottom-8 w-full text-[10px] font-black tracking-widest text-center">FSSAI CERTIFIED</p>
                 </div>
                 <div className="relative w-32 h-32 opacity-80 hover:opacity-100 transition-opacity">
                   {isiMark?.imageUrl && (
                     <Image 
                       src={isiMark.imageUrl} 
-                      alt="ISI Mark"
+                      alt="ISI Standard"
                       fill
                       className="object-contain grayscale invert brightness-200"
                       data-ai-hint="safety mark"
                     />
                   )}
-                  <p className="absolute -bottom-6 w-full text-[10px] font-black tracking-widest text-center">ISI STANDARD</p>
+                  <p className="absolute -bottom-8 w-full text-[10px] font-black tracking-widest text-center">ISI STANDARD</p>
                 </div>
               </div>
             </div>
             
-            <div className="p-8 border-2 border-dashed border-white/10 rounded-[3rem] text-center bg-white/5">
+            <div className="p-8 mt-4 border-2 border-dashed border-white/10 rounded-[3rem] text-center bg-white/5">
               <p className="text-sm font-medium leading-relaxed italic opacity-70">
                 "Our facility operates under full government clearance with all necessary NOCs and licenses. We maintain a zero-compromise policy on safety."
               </p>

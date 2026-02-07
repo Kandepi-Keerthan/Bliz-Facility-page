@@ -2,14 +2,19 @@
 "use client";
 
 import React from 'react';
-import { MapPin, Factory, Truck } from 'lucide-react';
+import { MapPin, Factory, Truck, Clock, CalendarDays } from 'lucide-react';
 
 export const LocationSection = () => {
+  const operatingHours = [
+    { day: 'Mon - Sat', hours: '9:00 AM - 6:00 PM' },
+    { day: 'Sunday', hours: 'Closed' },
+  ];
+
   return (
     <section id="location" className="py-24 sm:py-32 px-6 bg-background">
       <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-3 gap-12 lg:gap-16 items-center">
-          <div className="space-y-8">
+        <div className="grid lg:grid-cols-3 gap-12 lg:gap-16 items-start">
+          <div className="space-y-12">
             <div className="space-y-4 text-center lg:text-left">
               <h2 className="text-[10px] sm:text-sm uppercase tracking-[0.4em] sm:tracking-[0.5em] text-primary font-bold">The Source</h2>
               <h3 className="text-5xl sm:text-6xl font-black tracking-tighter leading-none">
@@ -45,9 +50,36 @@ export const LocationSection = () => {
                 </div>
               ))}
             </div>
+
+            {/* Operating Hours & Holiday Info */}
+            <div className="p-8 bg-card border border-white/5 rounded-[2.5rem] space-y-6 shadow-xl">
+              <div className="flex items-center gap-3 text-primary">
+                <Clock className="w-5 h-5" />
+                <h4 className="text-xs uppercase tracking-[0.3em] font-black">Operating Hours</h4>
+              </div>
+              
+              <div className="space-y-3">
+                {operatingHours.map((item, idx) => (
+                  <div key={idx} className="flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground font-medium">{item.day}</span>
+                    <span className="font-black text-foreground">{item.hours}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-4 border-t border-white/5">
+                <div className="flex items-center gap-3 text-primary/60 mb-2">
+                  <CalendarDays className="w-4 h-4" />
+                  <span className="text-[10px] uppercase tracking-widest font-bold">Holiday Policy</span>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Closed on all Major National & State Holidays. Please contact us in advance for collection during festive seasons.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="lg:col-span-2 relative h-[350px] sm:h-[450px] lg:h-[500px] w-full rounded-[2rem] sm:rounded-[4rem] overflow-hidden border border-white/10 shadow-2xl group">
+          <div className="lg:col-span-2 relative h-[400px] sm:h-[600px] lg:h-[700px] w-full rounded-[2rem] sm:rounded-[4rem] overflow-hidden border border-white/10 shadow-2xl group lg:sticky lg:top-32">
             <iframe 
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.3939320838576!2d80.0440653757473!3d12.946625815423928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52f4fc81075a39%3A0xe3a93aeebe2db1fa!2sAnu%20Enterprises!5e0!3m2!1sen!2sin!4v1770125870219!5m2!1sen!2sin" 
               width="100%" 

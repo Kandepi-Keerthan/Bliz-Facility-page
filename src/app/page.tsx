@@ -5,7 +5,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Navbar } from '@/components/navbar';
 import { ParallaxSequence } from '@/components/parallax-sequence';
 import { LoadingOverlay } from '@/components/loading-overlay';
-import { VariantNav } from '@/components/variant-nav';
 import { VARIANTS, REVIEWS } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { Droplets, ShieldCheck, Zap, Mail, Phone, Package, ShoppingCart, CheckCircle2 } from 'lucide-react';
@@ -39,24 +38,6 @@ export default function Home() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const changeVariant = useCallback((newIndex: number) => {
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setVariantIndex(newIndex);
-      setIsTransitioning(false);
-    }, 500);
-  }, []);
-
-  const nextVariant = () => {
-    const next = (variantIndex + 1) % VARIANTS.length;
-    changeVariant(next);
-  };
-
-  const prevVariant = () => {
-    const prev = (variantIndex - 1 + VARIANTS.length) % VARIANTS.length;
-    changeVariant(prev);
-  };
-
   return (
     <div className="relative min-h-[500vh]">
       <LoadingOverlay progress={loadingProgress} visible={isLoading} />
@@ -88,19 +69,6 @@ export default function Home() {
                 Packaged drinking water
               </p>
             </div>
-          </div>
-
-          <div className={cn(
-            "hidden sm:block transition-opacity duration-500",
-            scrollProgress > 0.5 || isLoading ? "opacity-0 pointer-events-none" : "opacity-100"
-          )}>
-            <VariantNav 
-              currentIndex={variantIndex}
-              total={VARIANTS.length}
-              onNext={nextVariant}
-              onPrev={prevVariant}
-              themeColor={currentVariant.themeColor}
-            />
           </div>
         </div>
       </section>

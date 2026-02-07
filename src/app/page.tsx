@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -58,8 +57,8 @@ export default function Home() {
               <h1 className="text-6xl sm:text-8xl md:text-[11rem] font-black tracking-tighter leading-[0.8] m-0 p-0 text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
                 BLIZ
               </h1>
-              <p className="text-xs sm:text-sm md:text-base lg:text-2xl uppercase tracking-[0.2em] sm:tracking-[0.4em] font-bold text-white/80 pt-1 sm:pt-2">
-                Packaged drinking water
+              <p className="text-xs sm:text-sm md:text-base lg:text-2xl uppercase tracking-[0.2em] sm:tracking-[0.4em] font-black text-white/80 pt-1 sm:pt-2">
+                B-PURE PACKAGED WATER
               </p>
             </div>
           </div>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -50,12 +49,12 @@ export const NutritionFacts = () => {
 
           {/* Certification Logos */}
           <div className="flex flex-col items-center gap-12">
-            <div className="space-y-4 text-center">
+            <div className="space-y-4 text-center w-full">
               <p className="text-xs uppercase tracking-[0.3em] font-black text-muted-foreground">Regulatory Compliance</p>
-              <div className="flex flex-col sm:flex-row gap-16 items-center justify-center">
+              <div className="flex flex-col sm:flex-row gap-16 items-center justify-center pt-8">
                 {/* FSSAI Mark */}
-                <div className="flex flex-col items-center gap-4">
-                  <div className="relative w-40 h-20 opacity-90 hover:opacity-100 transition-opacity">
+                <div className="flex flex-col items-center gap-6">
+                  <div className="relative w-40 h-24 opacity-100 hover:opacity-80 transition-opacity">
                     {fssaiLogo && (
                       <Image 
                         src={fssaiLogo.imageUrl} 
@@ -70,8 +69,8 @@ export const NutritionFacts = () => {
                 </div>
 
                 {/* ISI Mark */}
-                <div className="flex flex-col items-center gap-4">
-                  <div className="relative w-24 h-24 opacity-90 hover:opacity-100 transition-opacity">
+                <div className="flex flex-col items-center gap-6">
+                  <div className="relative w-24 h-24 opacity-100 hover:opacity-80 transition-opacity">
                     {isiMark && (
                       <Image 
                         src={isiMark.imageUrl} 

@@ -27,20 +27,20 @@
     {
       "id": "water-ad-bg",
       "description": "Pristine mountain landscape reflecting in clear water",
-      "imageUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb3VudGFpbiUyMGxha2V8ZW58MHx8fHwxNzcwMTIxNjM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb3VudGFpbiUyMGxha2V8ZW58MHw8fHwxNzcwMTIxNjM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "mountain lake"
     },
     {
-      "id": "food-license",
-      "description": "FSSAI Food Safety License Logo",
-      "imageUrl": "https://images.unsplash.com/photo-1759563874671-663a007d1441?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxxdWFsaXR5JTIwc2VhbHxlbnwwfHx8fDE3NzA0ODMxMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "quality seal"
+      "id": "fssai-logo",
+      "description": "FSSAI Food Safety Logo",
+      "imageUrl": "https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/fssai-logo-fssai-icon-free-free-vector.jpg",
+      "imageHint": "fssai logo"
     },
     {
       "id": "isi-mark",
       "description": "ISI Certification Mark",
-      "imageUrl": "https://images.unsplash.com/photo-1662107020793-0a3e6d5f309f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzYWZldHklMjBtYXJrfGVufDB8fHx8MTc3MDQ4MzEyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "safety mark"
+      "imageUrl": "https://picsum.photos/seed/isi/300/300",
+      "imageHint": "isi mark"
     }
   ]
 }

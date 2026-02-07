@@ -55,13 +55,13 @@ export const NutritionFacts = () => {
               <div className="flex flex-col sm:flex-row gap-16 items-center justify-center pt-8">
                 {/* FSSAI Mark */}
                 <div className="flex flex-col items-center gap-6">
-                  <div className="relative w-40 h-24 opacity-100 hover:opacity-80 transition-opacity">
+                  <div className="relative w-40 h-24 flex items-center justify-center bg-white/5 rounded-xl p-2">
                     {fssaiLogo && (
                       <Image 
                         src={fssaiLogo.imageUrl} 
                         alt="FSSAI Certified"
                         fill
-                        className="object-contain grayscale invert brightness-200"
+                        className="object-contain"
                         data-ai-hint="fssai logo"
                       />
                     )}
@@ -71,13 +71,13 @@ export const NutritionFacts = () => {
 
                 {/* ISI Mark */}
                 <div className="flex flex-col items-center gap-6">
-                  <div className="relative w-24 h-24 opacity-100 hover:opacity-80 transition-opacity">
+                  <div className="relative w-24 h-24 flex items-center justify-center bg-white/5 rounded-xl p-2">
                     {isiMark && (
                       <Image 
                         src={isiMark.imageUrl} 
                         alt="ISI Standard"
                         fill
-                        className="object-contain grayscale invert brightness-200"
+                        className="object-contain"
                         data-ai-hint="isi mark"
                       />
                     )}
@@ -98,3 +98,4 @@ export const NutritionFacts = () => {
     </section>
   );
 };
+

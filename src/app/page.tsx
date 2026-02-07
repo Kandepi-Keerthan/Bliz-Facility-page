@@ -55,7 +55,7 @@ export default function Home() {
           )}>
             <div className="space-y-0">
               <h1 className="text-6xl sm:text-8xl md:text-[11rem] font-black tracking-tighter leading-[0.8] m-0 p-0 text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
-                BLIZ
+                Bliz
               </h1>
               <p className="text-xs sm:text-sm md:text-base lg:text-2xl uppercase tracking-[0.2em] sm:tracking-[0.4em] font-black text-white/80 pt-1 sm:pt-2">
                 PACKAGED DRINKING WATER
@@ -103,20 +103,20 @@ export default function Home() {
                 <div className="space-y-4">
                   <h2 className="text-[10px] sm:text-sm uppercase tracking-[0.4em] sm:tracking-[0.6em] text-primary font-bold">The Source</h2>
                   <h3 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] text-foreground uppercase">
-                    Own Farm<br/>
-                    <span className="text-primary/40">Ground Water.</span>
+                    ESTATE BOTTLED<br/>
+                    <span className="text-primary/40">PRISTINE ORIGIN.</span>
                   </h3>
                 </div>
                 
                 <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-xl">
-                  Not all water is created equal. Bliz is a testament to purity—harvested from our own property's pristine ground water and enhanced with the precision of modern science.
+                  Not all water is created equal. Bliz is a testament to purity—harvested from our own property's pristine deep aquifer and enhanced with the precision of modern science.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8 pt-6 sm:pt-12">
                   {[
-                    { icon: <Droplets className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: 'Own Farm Source', sub: 'Ground Water' },
+                    { icon: <Droplets className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: 'Estate Sourced', sub: 'Deep Aquifer' },
                     { icon: <ShieldCheck className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: '7-Step Filter', sub: 'Triple Purified' },
-                    { icon: <Zap className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: 'TDS Level', sub: 'Mineral Rich' },
+                    { icon: <Zap className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: 'TDS Optimal', sub: 'Mineral Rich' },
                   ].map((item, i) => (
                     <div key={i} className="flex sm:flex-col items-center sm:items-start gap-5 sm:gap-0 sm:space-y-4 bg-white/5 sm:bg-transparent p-5 sm:p-0 rounded-2xl sm:rounded-none border border-white/5 sm:border-none shadow-sm sm:shadow-none">
                       <div className="w-12 h-12 sm:w-16 h-16 rounded-xl sm:rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20 shrink-0">

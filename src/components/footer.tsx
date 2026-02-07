@@ -1,7 +1,6 @@
 "use client";
 
 import React from 'react';
-import { Instagram, Twitter, Facebook } from 'lucide-react';
 
 export const Footer = () => {
   return (
@@ -41,11 +40,6 @@ export const Footer = () => {
           <p className="text-xs text-white/30 uppercase tracking-widest">
             &copy; {new Date().getFullYear()} BLIZ BIGSTAR WATER. ALL RIGHTS RESERVED.
           </p>
-          <div className="flex gap-6">
-            <Twitter className="w-5 h-5 text-white/40 hover:text-white cursor-pointer transition-colors" />
-            <Instagram className="w-5 h-5 text-white/40 hover:text-white cursor-pointer transition-colors" />
-            <Facebook className="w-5 h-5 text-white/40 hover:text-white cursor-pointer transition-colors" />
-          </div>
         </div>
       </div>
     </footer>

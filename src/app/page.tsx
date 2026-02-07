@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useCallback } from 'react';
@@ -8,7 +7,7 @@ import { LoadingOverlay } from '@/components/loading-overlay';
 import { VariantNav } from '@/components/variant-nav';
 import { VARIANTS, REVIEWS } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
-import { Twitter, Instagram, Facebook, Droplets, ShieldCheck, Zap, Mail, Phone } from 'lucide-react';
+import { Droplets, ShieldCheck, Zap, Mail, Phone } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { NutritionFacts } from '@/components/sections/nutrition-facts';
 import { FAQSection } from '@/components/sections/faq-section';
@@ -110,16 +109,6 @@ export default function Home() {
               />
             </div>
           )}
-
-          {/* Bottom Social Icons */}
-          <div className={cn(
-            "absolute bottom-12 left-12 flex gap-10 z-40 transition-opacity duration-500",
-            scrollProgress > 0.7 ? "opacity-0" : "opacity-100"
-          )}>
-            <Twitter className="w-5 h-5 text-white/50 hover:text-white cursor-pointer transition-colors" />
-            <Instagram className="w-5 h-5 text-white/50 hover:text-white cursor-pointer transition-colors" />
-            <Facebook className="w-5 h-5 text-white/50 hover:text-white cursor-pointer transition-colors" />
-          </div>
         </div>
       </section>
 

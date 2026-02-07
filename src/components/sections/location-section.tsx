@@ -2,7 +2,7 @@
 "use client";
 
 import React from 'react';
-import { MapPin, Factory, Truck, Clock, CalendarDays } from 'lucide-react';
+import { MapPin, Factory, Truck, Clock } from 'lucide-react';
 
 export const LocationSection = () => {
   const operatingHours = [
@@ -51,7 +51,7 @@ export const LocationSection = () => {
               ))}
             </div>
 
-            {/* Operating Hours & Holiday Info */}
+            {/* Operating Hours */}
             <div className="p-8 bg-card border border-white/5 rounded-[2.5rem] space-y-6 shadow-xl">
               <div className="flex items-center gap-3 text-primary">
                 <Clock className="w-5 h-5" />
@@ -65,16 +65,6 @@ export const LocationSection = () => {
                     <span className="font-black text-foreground">{item.hours}</span>
                   </div>
                 ))}
-              </div>
-
-              <div className="pt-4 border-t border-white/5">
-                <div className="flex items-center gap-3 text-primary/60 mb-2">
-                  <CalendarDays className="w-4 h-4" />
-                  <span className="text-[10px] uppercase tracking-widest font-bold">Holiday Policy</span>
-                </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Closed on Major National & State Holidays. For special holiday inquiries or collection, please contact the facility directly.
-                </p>
               </div>
             </div>
           </div>

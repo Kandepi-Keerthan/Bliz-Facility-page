@@ -109,12 +109,12 @@ export default function Home() {
                 </div>
                 
                 <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-xl">
-                  Not all water is created equal. Bliz is a testament to purity—harvested from our own property's pristine deep aquifer and enhanced with the precision of modern science.
+                  Not all water is created equal. Bliz is a testament to purity—harvested from our own property's protected underground source and refined with the precision of modern science.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8 pt-6 sm:pt-12">
                   {[
-                    { icon: <Droplets className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: 'Estate Sourced', sub: 'Deep Aquifer' },
+                    { icon: <Droplets className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: 'Estate Sourced', sub: 'Pristine Source' },
                     { icon: <ShieldCheck className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: '7-Step Filter', sub: 'Triple Purified' },
                     { icon: <Zap className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: 'TDS Optimal', sub: 'Mineral Rich' },
                   ].map((item, i) => (

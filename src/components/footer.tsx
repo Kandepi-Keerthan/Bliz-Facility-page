@@ -4,7 +4,7 @@ import React from 'react';
 
 export const Footer = () => {
   return (
-    <footer className="bg-black text-white py-24 px-6 md:px-12">
+    <footer className="bg-black text-white py-24 px-6 md:px-12 w-full border-t border-white/5">
       <div className="w-full">
         <div className="grid md:grid-cols-4 gap-16 mb-16">
           <div className="col-span-1 md:col-span-2 space-y-8">
@@ -39,7 +39,7 @@ export const Footer = () => {
         
         <div className="pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8">
           <p className="text-[10px] text-white/30 uppercase tracking-[0.4em] font-bold">
-            &copy; {new Date().getFullYear()} BLIZ BIGSTAR WATER. ALL RIGHTS RESERVED.
+            &copy; {new Date().getFullYear()} ANU ENTERPRISE. ALL RIGHTS RESERVED.
           </p>
           <div className="text-[10px] text-white/20 uppercase tracking-[0.2em] font-bold">
             Anu Enterprises • Naduveerapattu, Chennai

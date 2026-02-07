@@ -145,14 +145,14 @@ export default function Home() {
                 </div>
                 
                 <p className="text-xl text-muted-foreground leading-relaxed max-w-xl">
-                  Not all water is created equal. Bliz BigStar is a testament to purity—harvested from deep glacial aquifers and enhanced with the precision of modern science.
+                  Not all water is created equal. Bliz BigStar is a testament to purity—harvested from our own property's pristine ground water and enhanced with the precision of modern science.
                 </p>
 
                 <div className="grid sm:grid-cols-3 gap-8 pt-8">
                   {[
-                    { icon: <Droplets className="w-8 h-8 text-primary" />, label: 'Glacial Origin', sub: 'Pristine Source' },
+                    { icon: <Droplets className="w-8 h-8 text-primary" />, label: 'Farm Ground Water', sub: 'Own Property' },
                     { icon: <ShieldCheck className="w-8 h-8 text-primary" />, label: '7-Step Filter', sub: 'Triple Purified' },
-                    { icon: <Zap className="w-8 h-8 text-primary" />, label: 'pH Balanced', sub: 'Enriched Ionic' },
+                    { icon: <Zap className="w-8 h-8 text-primary" />, label: 'TDS Level', sub: 'Mineral Rich' },
                   ].map((item, i) => (
                     <div key={i} className="space-y-3">
                       <div className="w-16 h-16 rounded-2xl bg-primary/5 flex items-center justify-center border border-primary/10">

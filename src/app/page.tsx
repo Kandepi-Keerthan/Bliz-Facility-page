@@ -58,7 +58,6 @@ export default function Home() {
   };
 
   // Helper to extract capacity/name for hero display
-  const heroNameParts = currentVariant.name.split(' ');
   const secondLineName = currentVariant.name.includes('BLIZ') 
     ? currentVariant.name.replace('BLIZ', 'BIGSTAR') 
     : currentVariant.name;
@@ -83,13 +82,15 @@ export default function Home() {
           <div className={cn(
             "max-w-4xl w-full flex flex-col items-start text-left transition-all duration-700 transform",
             isTransitioning ? "opacity-0 -translate-x-12 scale-95" : "opacity-100 translate-x-0 scale-100",
-            scrollProgress > 0.6 ? "opacity-0 translate-y-[-20px] pointer-events-none" : "opacity-100 translate-y-0"
+            scrollProgress > 0.6 ? "opacity-0 translate-y-[-20px] pointer-events-none" : "opacity-100 translate-y-0",
+            // Mobile specific positioning: slightly bottom/centered
+            "max-sm:pb-8 max-sm:items-center max-sm:text-center max-sm:justify-end"
           )}>
             <div className="space-y-0">
               <h1 className="text-6xl sm:text-8xl md:text-[11rem] font-black tracking-tighter leading-[0.8] m-0 p-0 text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
                 BLIZ
               </h1>
-              <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-2 sm:gap-4 md:mt-[-0.5rem]">
+              <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-2 sm:gap-4 md:mt-[-0.5rem] max-sm:items-center">
                 <h2 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-none text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
                   {secondLineName}
                 </h2>
@@ -136,7 +137,7 @@ export default function Home() {
 
           <div className="relative z-10 max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-              {/* Image Container */}
+              {/* Image Container - First on Mobile */}
               <div className="relative group mt-8 lg:mt-0 order-1 lg:order-2">
                 <div className="absolute -inset-4 bg-primary/20 rounded-[2rem] sm:rounded-[4rem] blur-3xl group-hover:bg-primary/30 transition-all duration-1000 opacity-20" />
                 <div className="relative aspect-[4/5] w-full rounded-[2rem] sm:rounded-[4rem] overflow-hidden border border-white/10 shadow-2xl">
@@ -154,7 +155,7 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Text Content */}
+              {/* Text Content - Second on Mobile */}
               <div className="space-y-8 sm:space-y-12 order-2 lg:order-1">
                 <div className="space-y-4">
                   <h2 className="text-[10px] sm:text-sm uppercase tracking-[0.4em] sm:tracking-[0.6em] text-primary font-bold">The Source</h2>
@@ -188,10 +189,13 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Packaging & Pricing Info Section */}
-            <div className="mt-24 sm:mt-40 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Packaging & Pricing Info Section - Centered Second Row */}
+            <div className="mt-24 sm:mt-40 flex flex-wrap justify-center gap-8">
               {VARIANTS.map((variant) => (
-                <div key={variant.id} className="relative group bg-card border border-white/5 rounded-[2.5rem] p-10 shadow-2xl transition-all duration-500 hover:border-primary/20 hover:-translate-y-2">
+                <div 
+                  key={variant.id} 
+                  className="relative group bg-card border border-white/5 rounded-[2.5rem] p-10 shadow-2xl transition-all duration-500 hover:border-primary/20 hover:-translate-y-2 w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-md"
+                >
                   <div className="absolute top-8 right-8 text-primary opacity-20 group-hover:opacity-40 transition-opacity">
                     <Package className="w-12 h-12" />
                   </div>

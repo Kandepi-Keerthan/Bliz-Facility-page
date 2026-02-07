@@ -58,7 +58,7 @@ export default function Home() {
                 BLIZ
               </h1>
               <p className="text-xs sm:text-sm md:text-base lg:text-2xl uppercase tracking-[0.2em] sm:tracking-[0.4em] font-black text-white/80 pt-1 sm:pt-2">
-                B-PURE PACKAGED WATER
+                PACKAGED DRINKING WATER
               </p>
             </div>
           </div>

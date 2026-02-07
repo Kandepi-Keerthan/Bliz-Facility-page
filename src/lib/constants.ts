@@ -69,8 +69,8 @@ export const VARIANTS: DrinkVariant[] = [
   {
     id: '05',
     name: 'BLIZ 20L',
-    subtitle: 'BULK WATER JAR',
-    description: 'The ultimate solution for homes and offices. Pure farm ground water delivered in high-grade 20L reusable jars.',
+    subtitle: 'NEW CAN WITHOUT WATER',
+    description: 'The ultimate solution for homes and offices. Pure farm ground water source (New Can without water).',
     themeColor: '#0066CC',
     mode: 'dark',
     frameCount: 192,

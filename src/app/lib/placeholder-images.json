@@ -10,7 +10,7 @@
     {
       "id": "hero-grape",
       "description": "Andy Grape Soda Can with Grapes",
-      "imageUrl": "https://images.unsplash.com/photo-1746559882846-7bcea6697a88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncmFwZSUyMHNvZGElMjBjYW58ZW58MHx8fHwxNzcwMTIwMDYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1746559882846-7bcea6697a88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncmFwZSUyMHNvZGElMjBjYW58ZW58MHw8fHwxNzcwMTIwMDYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "grape soda can"
     },
     {
@@ -28,13 +28,13 @@
     {
       "id": "water-ad-bg",
       "description": "Pristine mountain landscape reflecting in clear water",
-      "imageUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb3VudGFpbiUyMGxha2V8ZW58MHx8fHwxNzcwMTIxNjM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb3VudGFpbiUyMGxha2V8ZW58MHw8fHwxNzcwMTIxNjM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "mountain lake"
     },
     {
       "id": "fssai-logo",
       "description": "FSSAI Food Safety Logo",
-      "imageUrl": "https://picsum.photos/seed/fssai/400/200",
+      "imageUrl": "https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/fssai-logo-fssai-icon-free-free-vector.jpg",
       "imageHint": "fssai logo"
     },
     {

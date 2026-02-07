@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useCallback } from 'react';
@@ -120,7 +121,7 @@ export default function Home() {
       <div className="relative z-20 bg-background shadow-[0_-100px_200px_rgba(0,0,0,0.7)]">
         
         {/* Drinking Water Advertisement Section */}
-        <section id="ingredients" className="relative py-40 overflow-hidden">
+        <section id="product" className="relative py-40 overflow-hidden">
           <div className="absolute inset-0 z-0">
             <Image 
               src={waterAdImage?.imageUrl || "https://images.unsplash.com/photo-1559839914-17aae19cea9e?auto=format&fit=crop&q=80&w=2000"} 

@@ -4,9 +4,9 @@ import { DrinkVariant, Review, FAQ } from './types';
 export const VARIANTS: DrinkVariant[] = [
   {
     id: '01',
-    name: 'BIGSTAR',
+    name: '1L BOTTLE',
     subtitle: 'PACKAGED DRINKING WATER',
-    description: 'Purity redefined. Bliz BigStar is crystal clear water sourced from pristine natural springs, enriched with functional electrolytes.',
+    description: 'Our signature 1L bottle. Purity redefined, sourced from pristine farm ground water and triple-purified for absolute clarity.',
     themeColor: '#00D1FF',
     mode: 'dark',
     frameCount: 192,
@@ -20,34 +20,66 @@ export const VARIANTS: DrinkVariant[] = [
   },
   {
     id: '02',
-    name: 'ANDY GRAPE',
-    subtitle: 'FUNCTIONAL FRUIT SODA',
-    description: 'A nostalgic burst of bold grape flavor. Made with real fruit juice and botanical extracts to give you a natural lift.',
-    themeColor: '#BB86FC',
+    name: '2L BOTTLE',
+    subtitle: 'FAMILY SIZE HYDRATION',
+    description: 'Perfect for the dinner table or long journeys. The same pure Bliz quality in a larger, value-packed 2L format.',
+    themeColor: '#00A3FF',
     mode: 'dark',
     frameCount: 192,
-    sequenceUrlPattern: 'https://picsum.photos/seed/grape-{index}/1920/1080',
+    sequenceUrlPattern: 'https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/ezgif-frame-{index}.jpg',
     price: '₹35',
     caseInfo: {
-      bottlesPerCase: 24,
-      pricePerCase: '₹750',
+      bottlesPerCase: 9,
+      pricePerCase: '₹300',
       availability: 'In Stock'
     }
   },
   {
     id: '03',
-    name: 'CHERRY COLA',
-    subtitle: 'MODERN CLASSIC SODA',
-    description: 'The cherry cola you love, reimagined for the modern world. Infused with prebiotic fiber and natural caffeine.',
-    themeColor: '#FF0055',
+    name: '500ML BOTTLE',
+    subtitle: 'ON-THE-GO PURITY',
+    description: 'Convenient and compact. Stay hydrated during your commute or workout with our perfectly sized 500ml bottle.',
+    themeColor: '#70E1FF',
     mode: 'dark',
     frameCount: 192,
-    sequenceUrlPattern: 'https://picsum.photos/seed/cherry-{index}/1920/1080',
-    price: '₹35',
+    sequenceUrlPattern: 'https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/ezgif-frame-{index}.jpg',
+    price: '₹10',
     caseInfo: {
       bottlesPerCase: 24,
-      pricePerCase: '₹750',
-      availability: 'Limited'
+      pricePerCase: '₹220',
+      availability: 'In Stock'
+    }
+  },
+  {
+    id: '04',
+    name: '300ML BOTTLE',
+    subtitle: 'MINI HYDRATION',
+    description: 'Ideal for events, conferences, and quick refreshments. Our smallest bottle packs the same punch of pure hydration.',
+    themeColor: '#AEEFFF',
+    mode: 'dark',
+    frameCount: 192,
+    sequenceUrlPattern: 'https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/ezgif-frame-{index}.jpg',
+    price: '₹8',
+    caseInfo: {
+      bottlesPerCase: 30,
+      pricePerCase: '₹220',
+      availability: 'In Stock'
+    }
+  },
+  {
+    id: '05',
+    name: '20L CONTAINER',
+    subtitle: 'BULK WATER JAR',
+    description: 'The ultimate solution for homes and offices. Pure farm ground water delivered in high-grade 20L reusable jars.',
+    themeColor: '#0066CC',
+    mode: 'dark',
+    frameCount: 192,
+    sequenceUrlPattern: 'https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/ezgif-frame-{index}.jpg',
+    price: '₹70',
+    caseInfo: {
+      bottlesPerCase: 1,
+      pricePerCase: '₹70',
+      availability: 'In Stock'
     }
   },
 ];

@@ -57,6 +57,10 @@ export default function Home() {
     changeVariant(prev);
   };
 
+  // Helper to extract capacity/name for hero display
+  const heroNameParts = currentVariant.name.split(' ');
+  const mainName = heroNameParts[0] === 'BLIZ' ? heroNameParts.slice(1).join(' ') : currentVariant.name;
+
   return (
     <div className="relative min-h-[500vh]">
       <LoadingOverlay progress={loadingProgress} visible={isLoading} />
@@ -73,7 +77,7 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative h-[300vh] w-full z-10">
-        <div className="sticky top-0 h-screen w-full flex flex-col justify-end pb-32 sm:justify-center sm:pb-0 px-6 md:px-16 lg:pr-24 overflow-hidden">
+        <div className="sticky top-0 h-screen w-full flex flex-col justify-end pb-12 sm:pb-32 px-6 md:px-16 lg:pr-24 overflow-hidden">
           <div className={cn(
             "max-w-4xl w-full flex flex-col items-start text-left transition-all duration-700 transform",
             isTransitioning ? "opacity-0 -translate-x-12 scale-95" : "opacity-100 translate-x-0 scale-100",
@@ -85,9 +89,8 @@ export default function Home() {
               </h1>
               <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-2 sm:gap-4 md:mt-[-0.5rem]">
                 <h2 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-none text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
-                  BIGSTAR
+                  {mainName}
                 </h2>
-                <span className="text-2xl sm:text-4xl md:text-5xl font-black opacity-80 text-white drop-shadow-lg">1L</span>
               </div>
               <p className="text-[8px] sm:text-[10px] md:text-xs uppercase tracking-[0.4em] sm:tracking-[0.8em] font-black text-white/70 pt-6 sm:pt-10 md:pt-14">
                 Packaged drinking water
@@ -144,7 +147,7 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 sm:from-black/60 to-transparent flex flex-col justify-end p-8 sm:p-12">
                     <p className="text-white/60 text-[10px] sm:text-xs uppercase tracking-[0.3em] font-bold mb-2">Signature Experience</p>
-                    <h4 className="text-3xl sm:text-4xl font-black text-white tracking-tight">CRISP. COLD. CLEAR.</h4>
+                    <h4 className="text-3xl sm:text-4xl font-black text-white tracking-tight uppercase">Crisp. Cold. Clear.</h4>
                   </div>
                 </div>
               </div>
@@ -152,20 +155,20 @@ export default function Home() {
               {/* Text Content */}
               <div className="space-y-8 sm:space-y-12 order-2 lg:order-1">
                 <div className="space-y-4">
-                  <h2 className="text-[10px] sm:text-sm uppercase tracking-[0.4em] sm:tracking-[0.6em] text-primary font-bold">The Gold Standard</h2>
-                  <h3 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] text-foreground">
-                    PURE BY NATURE.<br/>
-                    <span className="text-primary/40">REFINED BY BLIZ.</span>
+                  <h2 className="text-[10px] sm:text-sm uppercase tracking-[0.4em] sm:tracking-[0.6em] text-primary font-bold">The Source</h2>
+                  <h3 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] text-foreground uppercase">
+                    Own Farm<br/>
+                    <span className="text-primary/40">Ground Water.</span>
                   </h3>
                 </div>
                 
                 <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-xl">
-                  Not all water is created equal. Bliz BigStar is a testament to purity—harvested from our own property's pristine ground water and enhanced with the precision of modern science.
+                  Not all water is created equal. Bliz is a testament to purity—harvested from our own property's pristine ground water and enhanced with the precision of modern science.
                 </p>
 
                 <div className="grid sm:grid-cols-3 gap-6 sm:gap-8 pt-4 sm:pt-8">
                   {[
-                    { icon: <Droplets className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: 'Own Farm Ground Water', sub: 'Pristine Source' },
+                    { icon: <Droplets className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: 'Own Farm Source', sub: 'Ground Water' },
                     { icon: <ShieldCheck className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: '7-Step Filter', sub: 'Triple Purified' },
                     { icon: <Zap className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: 'TDS Level', sub: 'Mineral Rich' },
                   ].map((item, i) => (
@@ -184,7 +187,7 @@ export default function Home() {
             </div>
 
             {/* Packaging & Pricing Info Section */}
-            <div className="mt-24 sm:mt-40 grid lg:grid-cols-3 gap-8">
+            <div className="mt-24 sm:mt-40 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {VARIANTS.map((variant) => (
                 <div key={variant.id} className="relative group bg-card border border-white/5 rounded-[2.5rem] p-10 shadow-2xl transition-all duration-500 hover:border-primary/20 hover:-translate-y-2">
                   <div className="absolute top-8 right-8 text-primary opacity-20 group-hover:opacity-40 transition-opacity">
@@ -194,13 +197,13 @@ export default function Home() {
                   <div className="space-y-6">
                     <div>
                       <h4 className="text-[10px] uppercase tracking-[0.4em] font-black text-muted-foreground mb-2">{variant.subtitle}</h4>
-                      <h5 className="text-3xl font-black tracking-tight">{variant.name}</h5>
+                      <h5 className="text-3xl font-black tracking-tight uppercase">{variant.name}</h5>
                     </div>
 
                     <div className="space-y-4">
                       <div className="flex items-center justify-between pb-4 border-b border-white/5">
-                        <span className="text-sm text-muted-foreground">Bottles Per Case</span>
-                        <span className="text-lg font-black">{variant.caseInfo.bottlesPerCase} Units</span>
+                        <span className="text-sm text-muted-foreground">Quantity Per Case</span>
+                        <span className="text-lg font-black">{variant.caseInfo.bottlesPerCase} {variant.caseInfo.bottlesPerCase === 1 ? 'Unit' : 'Units'}</span>
                       </div>
                       <div className="flex items-center justify-between pb-4 border-b border-white/5">
                         <span className="text-sm text-muted-foreground">Price Per Case</span>

@@ -131,7 +131,26 @@ export default function Home() {
 
           <div className="relative z-10 max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-              <div className="space-y-8 sm:space-y-12">
+              {/* Image Container - Comes first on mobile (order-1), second on desktop (lg:order-2) */}
+              <div className="relative group mt-8 lg:mt-0 order-1 lg:order-2">
+                <div className="absolute -inset-4 bg-primary/20 rounded-[2rem] sm:rounded-[4rem] blur-3xl group-hover:bg-primary/30 transition-all duration-1000 opacity-20" />
+                <div className="relative aspect-[4/5] w-full rounded-[2rem] sm:rounded-[4rem] overflow-hidden border border-white/10 shadow-2xl">
+                   <Image 
+                    src="https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/Whisk_612d240d3513d4eab774c429ed75ea5bdr%20(1).png" 
+                    alt="The BigStar Bottle"
+                    fill
+                    className="object-cover scale-100 group-hover:scale-105 transition-transform duration-700"
+                    data-ai-hint="water bottle"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 sm:from-black/60 to-transparent flex flex-col justify-end p-8 sm:p-12">
+                    <p className="text-white/60 text-[10px] sm:text-xs uppercase tracking-[0.3em] font-bold mb-2">Signature Experience</p>
+                    <h4 className="text-3xl sm:text-4xl font-black text-white tracking-tight">CRISP. COLD. CLEAR.</h4>
+                  </div>
+                </div>
+              </div>
+
+              {/* Text Content - Comes second on mobile (order-2), first on desktop (lg:order-1) */}
+              <div className="space-y-8 sm:space-y-12 order-2 lg:order-1">
                 <div className="space-y-4">
                   <h2 className="text-[10px] sm:text-sm uppercase tracking-[0.4em] sm:tracking-[0.6em] text-primary font-bold">The Gold Standard</h2>
                   <h3 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] text-foreground">
@@ -160,23 +179,6 @@ export default function Home() {
                       </div>
                     </div>
                   ))}
-                </div>
-              </div>
-
-              <div className="relative group mt-8 lg:mt-0">
-                <div className="absolute -inset-4 bg-primary/20 rounded-[2rem] sm:rounded-[4rem] blur-3xl group-hover:bg-primary/30 transition-all duration-1000 opacity-20" />
-                <div className="relative aspect-[4/5] w-full rounded-[2rem] sm:rounded-[4rem] overflow-hidden border border-white/10 shadow-2xl">
-                   <Image 
-                    src="https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/Whisk_612d240d3513d4eab774c429ed75ea5bdr%20(1).png" 
-                    alt="The BigStar Bottle"
-                    fill
-                    className="object-cover scale-100 group-hover:scale-105 transition-transform duration-700"
-                    data-ai-hint="water bottle"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 sm:from-black/60 to-transparent flex flex-col justify-end p-8 sm:p-12">
-                    <p className="text-white/60 text-[10px] sm:text-xs uppercase tracking-[0.3em] font-bold mb-2">Signature Experience</p>
-                    <h4 className="text-3xl sm:text-4xl font-black text-white tracking-tight">CRISP. COLD. CLEAR.</h4>
-                  </div>
                 </div>
               </div>
             </div>

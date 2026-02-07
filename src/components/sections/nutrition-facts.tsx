@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export const NutritionFacts = () => {
-  const foodLicense = PlaceHolderImages.find(img => img.id === 'food-license');
+  const fssaiLogo = PlaceHolderImages.find(img => img.id === 'fssai-logo');
   const isiMark = PlaceHolderImages.find(img => img.id === 'isi-mark');
 
   return (
@@ -18,7 +18,7 @@ export const NutritionFacts = () => {
         </div>
         
         <div className="grid md:grid-cols-2 gap-12 items-center w-full max-w-4xl">
-          {/* Nutrition Facts Table */}
+          {/* Analysis Report Table */}
           <div className="w-full bg-background border-2 border-primary p-6 rounded-none font-mono">
             <h4 className="text-3xl font-black border-b-8 border-primary pb-1 uppercase">Analysis Report</h4>
             <p className="text-sm py-1 border-b">Batch Sampling Integrity</p>
@@ -52,35 +52,42 @@ export const NutritionFacts = () => {
           <div className="flex flex-col items-center gap-12">
             <div className="space-y-4 text-center">
               <p className="text-xs uppercase tracking-[0.3em] font-black text-muted-foreground">Regulatory Compliance</p>
-              <div className="flex gap-12 items-center justify-center">
-                <div className="relative w-32 h-32 opacity-80 hover:opacity-100 transition-opacity">
-                  {foodLicense?.imageUrl && (
-                    <Image 
-                      src={foodLicense.imageUrl} 
-                      alt="FSSAI Certified"
-                      fill
-                      className="object-contain grayscale invert brightness-200"
-                      data-ai-hint="quality seal"
-                    />
-                  )}
-                  <p className="absolute -bottom-8 w-full text-[10px] font-black tracking-widest text-center">FSSAI CERTIFIED</p>
+              <div className="flex flex-col sm:flex-row gap-16 items-center justify-center">
+                {/* FSSAI Mark */}
+                <div className="flex flex-col items-center gap-4">
+                  <div className="relative w-40 h-20 opacity-90 hover:opacity-100 transition-opacity">
+                    {fssaiLogo && (
+                      <Image 
+                        src={fssaiLogo.imageUrl} 
+                        alt="FSSAI Certified"
+                        fill
+                        className="object-contain grayscale invert brightness-200"
+                        data-ai-hint="fssai logo"
+                      />
+                    )}
+                  </div>
+                  <p className="text-[10px] font-black tracking-[0.3em] uppercase text-white/50">FSSAI Certified</p>
                 </div>
-                <div className="relative w-32 h-32 opacity-80 hover:opacity-100 transition-opacity">
-                  {isiMark?.imageUrl && (
-                    <Image 
-                      src={isiMark.imageUrl} 
-                      alt="ISI Standard"
-                      fill
-                      className="object-contain grayscale invert brightness-200"
-                      data-ai-hint="safety mark"
-                    />
-                  )}
-                  <p className="absolute -bottom-8 w-full text-[10px] font-black tracking-widest text-center">ISI STANDARD</p>
+
+                {/* ISI Mark */}
+                <div className="flex flex-col items-center gap-4">
+                  <div className="relative w-24 h-24 opacity-90 hover:opacity-100 transition-opacity">
+                    {isiMark && (
+                      <Image 
+                        src={isiMark.imageUrl} 
+                        alt="ISI Standard"
+                        fill
+                        className="object-contain grayscale invert brightness-200"
+                        data-ai-hint="isi mark"
+                      />
+                    )}
+                  </div>
+                  <p className="text-[10px] font-black tracking-[0.3em] uppercase text-white/50">ISI Standard</p>
                 </div>
               </div>
             </div>
             
-            <div className="p-8 mt-4 border-2 border-dashed border-white/10 rounded-[3rem] text-center bg-white/5">
+            <div className="p-8 mt-4 border-2 border-dashed border-white/10 rounded-[3rem] text-center bg-white/5 max-w-sm">
               <p className="text-sm font-medium leading-relaxed italic opacity-70">
                 "Our facility operates under full government clearance with all necessary NOCs and licenses. We maintain a zero-compromise policy on safety."
               </p>

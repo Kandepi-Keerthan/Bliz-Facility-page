@@ -6,7 +6,7 @@ import { MapPin, Factory, Truck, Clock, CalendarDays } from 'lucide-react';
 
 export const LocationSection = () => {
   const operatingHours = [
-    { day: 'Mon - Sat', hours: '9:00 AM - 6:00 PM' },
+    { day: 'Mon - Sat', hours: '8:00 AM - 6:00 PM' },
     { day: 'Sunday', hours: 'Closed' },
   ];
 
@@ -73,7 +73,7 @@ export const LocationSection = () => {
                   <span className="text-[10px] uppercase tracking-widest font-bold">Holiday Policy</span>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Closed on all Major National & State Holidays. Please contact us in advance for collection during festive seasons.
+                  Closed on Major National & State Holidays. For special holiday inquiries or collection, please contact the facility directly.
                 </p>
               </div>
             </div>

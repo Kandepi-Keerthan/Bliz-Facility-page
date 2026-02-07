@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -13,7 +14,7 @@ export const NutritionFacts = () => {
       <div className="max-w-7xl mx-auto flex flex-col items-center">
         <div className="mb-16 text-center">
           <h2 className="text-xs uppercase tracking-[0.5em] text-muted-foreground mb-4">Integrity</h2>
-          <h3 className="text-5xl font-black tracking-tight">CERTIFIED EXCELLENCE.</h3>
+          <h3 className="text-5xl font-black tracking-tight uppercase">Certified Excellence.</h3>
         </div>
         
         <div className="grid md:grid-cols-2 gap-12 items-center w-full max-w-4xl">
@@ -53,23 +54,27 @@ export const NutritionFacts = () => {
               <p className="text-xs uppercase tracking-[0.3em] font-black text-muted-foreground">Regulatory Compliance</p>
               <div className="flex gap-8 items-center justify-center">
                 <div className="relative w-32 h-32 opacity-80 hover:opacity-100 transition-opacity">
-                  <Image 
-                    src={foodLicense?.imageUrl || ""} 
-                    alt="Food License"
-                    fill
-                    className="object-contain grayscale invert brightness-200"
-                    data-ai-hint="quality seal"
-                  />
+                  {foodLicense?.imageUrl && (
+                    <Image 
+                      src={foodLicense.imageUrl} 
+                      alt="Food License"
+                      fill
+                      className="object-contain grayscale invert brightness-200"
+                      data-ai-hint="quality seal"
+                    />
+                  )}
                   <p className="absolute -bottom-6 w-full text-[10px] font-black tracking-widest text-center">FSSAI CERTIFIED</p>
                 </div>
                 <div className="relative w-32 h-32 opacity-80 hover:opacity-100 transition-opacity">
-                  <Image 
-                    src={isiMark?.imageUrl || ""} 
-                    alt="ISI Mark"
-                    fill
-                    className="object-contain grayscale invert brightness-200"
-                    data-ai-hint="safety mark"
-                  />
+                  {isiMark?.imageUrl && (
+                    <Image 
+                      src={isiMark.imageUrl} 
+                      alt="ISI Mark"
+                      fill
+                      className="object-contain grayscale invert brightness-200"
+                      data-ai-hint="safety mark"
+                    />
+                  )}
                   <p className="absolute -bottom-6 w-full text-[10px] font-black tracking-widest text-center">ISI STANDARD</p>
                 </div>
               </div>

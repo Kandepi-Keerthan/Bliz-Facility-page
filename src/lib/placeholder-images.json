@@ -29,6 +29,18 @@
       "description": "Pristine mountain landscape reflecting in clear water",
       "imageUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb3VudGFpbiUyMGxha2V8ZW58MHx8fHwxNzcwMTIxNjM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "mountain lake"
+    },
+    {
+      "id": "food-license",
+      "description": "Food Safety License Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1742691857261-b3e7335cee10?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxxdWFsaXR5JTIwc2VhbHxlbnwwfHx8fDE3NzA0ODMxMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "quality seal"
+    },
+    {
+      "id": "isi-mark",
+      "description": "ISI Certification Mark",
+      "imageUrl": "https://images.unsplash.com/photo-1759693834549-ff197ef70bc3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzYWZldHklMjBtYXJrfGVufDB8fHx8MTc3MDQ4MzEyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "safety mark"
     }
   ]
 }

@@ -57,10 +57,6 @@ export default function Home() {
     changeVariant(prev);
   };
 
-  const secondLineName = currentVariant.name.includes('BLIZ') 
-    ? currentVariant.name.replace('BLIZ', 'BIGSTAR') 
-    : currentVariant.name;
-
   return (
     <div className="relative min-h-[500vh]">
       <LoadingOverlay progress={loadingProgress} visible={isLoading} />
@@ -82,17 +78,12 @@ export default function Home() {
             "max-w-4xl w-full flex flex-col items-start text-left transition-all duration-700 transform",
             isTransitioning ? "opacity-0 -translate-x-12 scale-95" : "opacity-100 translate-x-0 scale-100",
             scrollProgress > 0.6 ? "opacity-0 translate-y-[-20px] pointer-events-none" : "opacity-100 translate-y-0",
-            "max-sm:pb-8 max-sm:items-center max-sm:text-center max-sm:justify-end"
+            "max-sm:pb-16 max-sm:items-center max-sm:text-center max-sm:justify-end"
           )}>
             <div className="space-y-0">
               <h1 className="text-6xl sm:text-8xl md:text-[11rem] font-black tracking-tighter leading-[0.8] m-0 p-0 text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
                 BLIZ
               </h1>
-              <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-2 sm:gap-4 md:mt-[-0.5rem] max-sm:items-center">
-                <h2 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-none text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
-                  {secondLineName}
-                </h2>
-              </div>
               <p className="text-[8px] sm:text-[10px] md:text-xs uppercase tracking-[0.4em] sm:tracking-[0.8em] font-black text-white/70 pt-6 sm:pt-10 md:pt-14">
                 Packaged drinking water
               </p>

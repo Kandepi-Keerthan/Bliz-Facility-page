@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 
 export const Footer = () => {
   return (
@@ -20,19 +21,18 @@ export const Footer = () => {
           <div className="space-y-8">
             <h4 className="text-[10px] uppercase tracking-[0.5em] font-bold text-primary">Discover</h4>
             <ul className="space-y-4 text-white/60 text-sm font-medium">
-              <li><a href="#product" className="hover:text-white transition-colors">The Bottle</a></li>
-              <li><a href="#nutrition" className="hover:text-white transition-colors">Our Integrity</a></li>
-              <li><a href="#location" className="hover:text-white transition-colors">Distribution</a></li>
-              <li><a href="#faq" className="hover:text-white transition-colors">Support FAQ</a></li>
+              <li><a href="/#product" className="hover:text-white transition-colors">The Bottle</a></li>
+              <li><a href="/#nutrition" className="hover:text-white transition-colors">Our Integrity</a></li>
+              <li><a href="/#location" className="hover:text-white transition-colors">Distribution</a></li>
+              <li><a href="/#faq" className="hover:text-white transition-colors">Support FAQ</a></li>
             </ul>
           </div>
           
           <div className="space-y-8">
             <h4 className="text-[10px] uppercase tracking-[0.5em] font-bold text-white/30">Connect</h4>
             <ul className="space-y-4 text-white/60 text-sm font-medium">
-              <li><a href="#contact" className="hover:text-white transition-colors">Contact Us</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
+              <li><a href="/#contact" className="hover:text-white transition-colors">Contact Us</a></li>
+              <li><Link href="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link></li>
             </ul>
           </div>
         </div>

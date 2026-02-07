@@ -1,10 +1,9 @@
 
 "use client";
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from '@/components/navbar';
 import { ParallaxSequence } from '@/components/parallax-sequence';
-import { LoadingOverlay } from '@/components/loading-overlay';
 import { VARIANTS, REVIEWS } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { Droplets, ShieldCheck, Zap, Mail, Phone, Package, ShoppingCart, CheckCircle2 } from 'lucide-react';
@@ -19,8 +18,6 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 export default function Home() {
   const [variantIndex, setVariantIndex] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [loadingProgress, setLoadingProgress] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const currentVariant = VARIANTS[variantIndex];
@@ -40,16 +37,12 @@ export default function Home() {
 
   return (
     <div className="relative min-h-[500vh]">
-      <LoadingOverlay progress={loadingProgress} visible={isLoading} />
-      
       <Navbar />
 
       <ParallaxSequence 
         pattern={currentVariant.sequenceUrlPattern}
         frameCount={currentVariant.frameCount}
         scrollProgress={scrollProgress}
-        onLoadProgress={setLoadingProgress}
-        onLoaded={() => setTimeout(() => setIsLoading(false), 800)}
       />
 
       {/* Hero Section */}

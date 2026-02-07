@@ -73,7 +73,7 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative h-[300vh] w-full z-10">
-        <div className="sticky top-0 h-screen w-full flex flex-col justify-center px-6 md:px-16 lg:pr-24 overflow-hidden">
+        <div className="sticky top-0 h-screen w-full flex flex-col justify-start pt-32 sm:justify-center sm:pt-0 px-6 md:px-16 lg:pr-24 overflow-hidden">
           <div className={cn(
             "max-w-4xl w-full flex flex-col items-start text-left transition-all duration-700 transform",
             isTransitioning ? "opacity-0 -translate-x-12 scale-95" : "opacity-100 translate-x-0 scale-100",
@@ -95,10 +95,10 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Variant Navigation */}
+          {/* Variant Navigation - Hidden on mobile */}
           {!isLoading && (
             <div className={cn(
-              "transition-opacity duration-500",
+              "hidden sm:block transition-opacity duration-500",
               scrollProgress > 0.5 ? "opacity-0 pointer-events-none" : "opacity-100"
             )}>
               <VariantNav 

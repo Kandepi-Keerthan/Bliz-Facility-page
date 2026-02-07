@@ -99,20 +99,18 @@ export default function Home() {
             </div>
           </div>
 
-          {!isLoading && (
-            <div className={cn(
-              "hidden sm:block transition-opacity duration-500",
-              scrollProgress > 0.5 ? "opacity-0 pointer-events-none" : "opacity-100"
-            )}>
-              <VariantNav 
-                currentIndex={variantIndex}
-                total={VARIANTS.length}
-                onNext={nextVariant}
-                onPrev={prevVariant}
-                themeColor={currentVariant.themeColor}
-              />
-            </div>
-          )}
+          <div className={cn(
+            "hidden sm:block transition-opacity duration-500",
+            scrollProgress > 0.5 || isLoading ? "opacity-0 pointer-events-none" : "opacity-100"
+          )}>
+            <VariantNav 
+              currentIndex={variantIndex}
+              total={VARIANTS.length}
+              onNext={nextVariant}
+              onPrev={prevVariant}
+              themeColor={currentVariant.themeColor}
+            />
+          </div>
         </div>
       </section>
 
@@ -203,11 +201,20 @@ export default function Home() {
 
                     <div className="space-y-4">
                       <div className="flex items-center justify-between pb-4 border-b border-white/5">
-                        <span className="text-sm text-muted-foreground">Quantity Per Case</span>
-                        <span className="text-lg font-black">{variant.caseInfo.bottlesPerCase} {variant.caseInfo.bottlesPerCase === 1 ? 'Bottle' : 'Bottles'}</span>
+                        <span className="text-sm text-muted-foreground">
+                          {variant.id === '05' ? 'Quantity' : 'Quantity Per Case'}
+                        </span>
+                        <span className="text-lg font-black">
+                          {variant.id === '05' 
+                            ? `${variant.caseInfo.bottlesPerCase} Can` 
+                            : `${variant.caseInfo.bottlesPerCase} Bottles`
+                          }
+                        </span>
                       </div>
                       <div className="flex items-center justify-between pb-4 border-b border-white/5">
-                        <span className="text-sm text-muted-foreground">Price Per Case</span>
+                        <span className="text-sm text-muted-foreground">
+                          {variant.id === '05' ? 'Price Per Can' : 'Price Per Case'}
+                        </span>
                         <span className="text-2xl font-black text-primary">{variant.caseInfo.pricePerCase}</span>
                       </div>
                       <div className="flex items-center justify-between">

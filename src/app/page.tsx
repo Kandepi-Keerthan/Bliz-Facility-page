@@ -8,7 +8,7 @@ import { LoadingOverlay } from '@/components/loading-overlay';
 import { VariantNav } from '@/components/variant-nav';
 import { VARIANTS, REVIEWS } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
-import { Twitter, Instagram, Facebook, Droplets, ShieldCheck, Zap } from 'lucide-react';
+import { Twitter, Instagram, Facebook, Droplets, ShieldCheck, Zap, Mail, Phone } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { NutritionFacts } from '@/components/sections/nutrition-facts';
 import { FAQSection } from '@/components/sections/faq-section';
@@ -124,11 +124,11 @@ export default function Home() {
         <section id="product" className="relative py-40 overflow-hidden">
           <div className="absolute inset-0 z-0">
             <Image 
-              src={waterAdImage?.imageUrl || "https://images.unsplash.com/photo-1559839914-17aae19cea9e?auto=format&fit=crop&q=80&w=2000"} 
+              src={waterAdImage?.imageUrl || "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=2000"} 
               alt="Pristine Water"
               fill
               className="object-cover opacity-20 dark:opacity-10 scale-110"
-              data-ai-hint="pristine lake"
+              data-ai-hint="mountain lake"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
           </div>
@@ -217,20 +217,38 @@ export default function Home() {
         <FAQSection />
 
         <section id="contact" className="py-40 bg-primary text-primary-foreground px-6 rounded-t-[8rem]">
-          <div className="max-w-4xl mx-auto text-center space-y-16">
-            <h3 className="text-7xl md:text-9xl font-black tracking-tighter leading-none">JOIN THE<br/>REVOLUTION.</h3>
-            <p className="text-2xl opacity-70 max-w-2xl mx-auto font-light">
-              Experience exclusive drops and sustainable hydration. Get 15% off your first subscription.
+          <div className="max-w-4xl mx-auto text-center space-y-12">
+            <h3 className="text-6xl md:text-8xl font-black tracking-tighter leading-none">GET IN<br/>TOUCH.</h3>
+            <p className="text-xl opacity-70 max-w-xl mx-auto font-light">
+              For wholesale distribution, corporate orders, or any inquiries about our products, please reach out to us.
             </p>
-            <div className="flex flex-col md:flex-row gap-6 max-w-xl mx-auto">
-              <input 
-                type="email" 
-                placeholder="ENTER YOUR EMAIL" 
-                className="flex-1 bg-transparent border-b-2 border-primary-foreground/20 py-6 px-4 focus:border-primary-foreground outline-none text-2xl font-bold placeholder:text-primary-foreground/20 transition-colors"
-              />
-              <Button size="lg" variant="secondary" className="rounded-full px-16 py-10 text-xl font-black uppercase tracking-widest hover:scale-105 transition-transform">
-                JOIN NOW
-              </Button>
+            
+            <div className="grid md:grid-cols-2 gap-12 pt-12">
+              <div className="space-y-4">
+                <div className="flex justify-center items-center gap-2">
+                  <Mail className="w-4 h-4 opacity-40" />
+                  <p className="text-xs uppercase tracking-[0.4em] font-black opacity-40">Email Us</p>
+                </div>
+                <a href="mailto:info@blizwater.com" className="text-3xl md:text-4xl font-black hover:opacity-70 transition-opacity block underline underline-offset-8 decoration-2">
+                  hello@bliz.in
+                </a>
+              </div>
+              <div className="space-y-4">
+                <div className="flex justify-center items-center gap-2">
+                  <Phone className="w-4 h-4 opacity-40" />
+                  <p className="text-xs uppercase tracking-[0.4em] font-black opacity-40">Call Us</p>
+                </div>
+                <a href="tel:+919444012345" className="text-3xl md:text-4xl font-black hover:opacity-70 transition-opacity block">
+                  +91 94440 12345
+                </a>
+              </div>
+            </div>
+            
+            <div className="pt-20">
+              <div className="inline-block p-8 border-2 border-primary-foreground/20 rounded-[3rem]">
+                <p className="text-sm font-bold uppercase tracking-widest">Anu Enterprises</p>
+                <p className="text-xs opacity-60 mt-1">Naduveerapattu, Somangalam, Chennai - 600133</p>
+              </div>
             </div>
           </div>
         </section>

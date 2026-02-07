@@ -59,7 +59,9 @@ export default function Home() {
 
   // Helper to extract capacity/name for hero display
   const heroNameParts = currentVariant.name.split(' ');
-  const mainName = heroNameParts[0] === 'BLIZ' ? heroNameParts.slice(1).join(' ') : currentVariant.name;
+  const secondLineName = currentVariant.name.includes('BLIZ') 
+    ? currentVariant.name.replace('BLIZ', 'BIGSTAR') 
+    : currentVariant.name;
 
   return (
     <div className="relative min-h-[500vh]">
@@ -89,7 +91,7 @@ export default function Home() {
               </h1>
               <div className="flex flex-col sm:flex-row items-start sm:items-baseline gap-2 sm:gap-4 md:mt-[-0.5rem]">
                 <h2 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-none text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
-                  {mainName}
+                  {secondLineName}
                 </h2>
               </div>
               <p className="text-[8px] sm:text-[10px] md:text-xs uppercase tracking-[0.4em] sm:tracking-[0.8em] font-black text-white/70 pt-6 sm:pt-10 md:pt-14">
@@ -224,9 +226,11 @@ export default function Home() {
                       </div>
                     </div>
 
-                    <Button variant="outline" className="w-full h-14 rounded-full border-primary/20 hover:bg-primary hover:text-primary-foreground group-hover:border-primary transition-all font-black uppercase tracking-widest text-xs">
-                      <ShoppingCart className="w-4 h-4 mr-2" />
-                      Inquire Wholesale
+                    <Button asChild variant="outline" className="w-full h-14 rounded-full border-primary/20 hover:bg-primary hover:text-primary-foreground group-hover:border-primary transition-all font-black uppercase tracking-widest text-xs cursor-pointer">
+                      <a href="tel:+919176656103">
+                        <ShoppingCart className="w-4 h-4 mr-2" />
+                        Inquire Wholesale
+                      </a>
                     </Button>
                   </div>
                 </div>

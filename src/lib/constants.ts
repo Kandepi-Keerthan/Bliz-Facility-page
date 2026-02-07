@@ -4,7 +4,7 @@ import { DrinkVariant, Review, FAQ } from './types';
 export const VARIANTS: DrinkVariant[] = [
   {
     id: '01',
-    name: '1L BOTTLE',
+    name: 'BLIZ 1L',
     subtitle: 'PACKAGED DRINKING WATER',
     description: 'Our signature 1L bottle. Purity redefined, sourced from pristine farm ground water and triple-purified for absolute clarity.',
     themeColor: '#00D1FF',
@@ -20,7 +20,7 @@ export const VARIANTS: DrinkVariant[] = [
   },
   {
     id: '02',
-    name: '2L BOTTLE',
+    name: 'BLIZ 2L',
     subtitle: 'FAMILY SIZE HYDRATION',
     description: 'Perfect for the dinner table or long journeys. The same pure Bliz quality in a larger, value-packed 2L format.',
     themeColor: '#00A3FF',
@@ -36,7 +36,7 @@ export const VARIANTS: DrinkVariant[] = [
   },
   {
     id: '03',
-    name: '500ML BOTTLE',
+    name: 'BLIZ 500ML',
     subtitle: 'ON-THE-GO PURITY',
     description: 'Convenient and compact. Stay hydrated during your commute or workout with our perfectly sized 500ml bottle.',
     themeColor: '#70E1FF',
@@ -52,7 +52,7 @@ export const VARIANTS: DrinkVariant[] = [
   },
   {
     id: '04',
-    name: '300ML BOTTLE',
+    name: 'BLIZ 300ML',
     subtitle: 'MINI HYDRATION',
     description: 'Ideal for events, conferences, and quick refreshments. Our smallest bottle packs the same punch of pure hydration.',
     themeColor: '#AEEFFF',

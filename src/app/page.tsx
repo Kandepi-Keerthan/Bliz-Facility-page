@@ -229,7 +229,10 @@ export default function Home() {
                   <Mail className="w-4 h-4 opacity-40" />
                   <p className="text-xs uppercase tracking-[0.4em] font-black opacity-40">Email Us</p>
                 </div>
-                <a href="mailto:anuenterprise@gmail.com" className="text-2xl md:text-3xl font-black hover:opacity-70 transition-opacity block underline underline-offset-8 decoration-2 break-all">
+                <a 
+                  href="mailto:anuenterprise@gmail.com" 
+                  className="text-2xl md:text-3xl font-black hover:opacity-70 transition-opacity block underline underline-offset-8 decoration-2 break-all"
+                >
                   anuenterprise@gmail.com
                 </a>
               </div>
@@ -239,10 +242,16 @@ export default function Home() {
                   <p className="text-xs uppercase tracking-[0.4em] font-black opacity-40">Call Us</p>
                 </div>
                 <div className="flex flex-col gap-2">
-                  <a href="tel:+919176656103" className="text-3xl md:text-4xl font-black hover:opacity-70 transition-opacity block">
+                  <a 
+                    href="tel:+919176656103" 
+                    className="text-3xl md:text-4xl font-black hover:opacity-70 transition-opacity block"
+                  >
                     +91 91766 56103
                   </a>
-                  <a href="tel:+919176656108" className="text-3xl md:text-4xl font-black hover:opacity-70 transition-opacity block">
+                  <a 
+                    href="tel:+919176656108" 
+                    className="text-3xl md:text-4xl font-black hover:opacity-70 transition-opacity block"
+                  >
                     +91 91766 56108
                   </a>
                 </div>

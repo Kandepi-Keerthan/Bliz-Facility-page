@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -39,7 +40,7 @@
     {
       "id": "isi-mark",
       "description": "ISI Certification Mark",
-      "imageUrl": "https://picsum.photos/seed/isi/300/300",
+      "imageUrl": "https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/Screenshot%202026-02-07%20224220.png",
       "imageHint": "isi mark"
     }
   ]

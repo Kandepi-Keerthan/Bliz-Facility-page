@@ -5,7 +5,7 @@ export const VARIANTS: DrinkVariant[] = [
   {
     id: '01',
     name: 'BLIZ 1L',
-    subtitle: 'PACKAGED DRINKING WATER',
+    subtitle: 'BEST SELLER',
     description: 'Our signature 1L bottle. Purity redefined, sourced from pristine farm ground water and triple-purified for absolute clarity.',
     themeColor: '#00D1FF',
     mode: 'dark',
@@ -13,8 +13,8 @@ export const VARIANTS: DrinkVariant[] = [
     sequenceUrlPattern: 'https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/ezgif-frame-{index}.jpg',
     price: '₹20',
     caseInfo: {
-      bottlesPerCase: 12,
-      pricePerCase: '₹220',
+      bottlesPerCase: 9,
+      pricePerCase: '₹100',
       availability: 'In Stock'
     }
   },
@@ -29,8 +29,8 @@ export const VARIANTS: DrinkVariant[] = [
     sequenceUrlPattern: 'https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/ezgif-frame-{index}.jpg',
     price: '₹35',
     caseInfo: {
-      bottlesPerCase: 9,
-      pricePerCase: '₹300',
+      bottlesPerCase: 6,
+      pricePerCase: '₹90',
       availability: 'In Stock'
     }
   },
@@ -45,8 +45,8 @@ export const VARIANTS: DrinkVariant[] = [
     sequenceUrlPattern: 'https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/ezgif-frame-{index}.jpg',
     price: '₹10',
     caseInfo: {
-      bottlesPerCase: 24,
-      pricePerCase: '₹220',
+      bottlesPerCase: 25,
+      pricePerCase: '₹135',
       availability: 'In Stock'
     }
   },
@@ -61,14 +61,14 @@ export const VARIANTS: DrinkVariant[] = [
     sequenceUrlPattern: 'https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/ezgif-frame-{index}.jpg',
     price: '₹8',
     caseInfo: {
-      bottlesPerCase: 30,
-      pricePerCase: '₹220',
+      bottlesPerCase: 40,
+      pricePerCase: '₹170',
       availability: 'In Stock'
     }
   },
   {
     id: '05',
-    name: '20L CONTAINER',
+    name: 'BLIZ 20L',
     subtitle: 'BULK WATER JAR',
     description: 'The ultimate solution for homes and offices. Pure farm ground water delivered in high-grade 20L reusable jars.',
     themeColor: '#0066CC',
@@ -78,7 +78,7 @@ export const VARIANTS: DrinkVariant[] = [
     price: '₹70',
     caseInfo: {
       bottlesPerCase: 1,
-      pricePerCase: '₹70',
+      pricePerCase: '₹160',
       availability: 'In Stock'
     }
   },

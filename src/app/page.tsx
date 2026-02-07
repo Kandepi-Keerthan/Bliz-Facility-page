@@ -57,7 +57,6 @@ export default function Home() {
     changeVariant(prev);
   };
 
-  // Helper to extract capacity/name for hero display
   const secondLineName = currentVariant.name.includes('BLIZ') 
     ? currentVariant.name.replace('BLIZ', 'BIGSTAR') 
     : currentVariant.name;
@@ -83,7 +82,6 @@ export default function Home() {
             "max-w-4xl w-full flex flex-col items-start text-left transition-all duration-700 transform",
             isTransitioning ? "opacity-0 -translate-x-12 scale-95" : "opacity-100 translate-x-0 scale-100",
             scrollProgress > 0.6 ? "opacity-0 translate-y-[-20px] pointer-events-none" : "opacity-100 translate-y-0",
-            // Mobile specific positioning: slightly bottom/centered
             "max-sm:pb-8 max-sm:items-center max-sm:text-center max-sm:justify-end"
           )}>
             <div className="space-y-0">
@@ -101,7 +99,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Variant Navigation - Hidden on mobile */}
           {!isLoading && (
             <div className={cn(
               "hidden sm:block transition-opacity duration-500",
@@ -122,7 +119,6 @@ export default function Home() {
       {/* Below the Fold Content */}
       <div className="relative z-20 bg-background shadow-[0_-50px_100px_rgba(0,0,0,0.7)] sm:shadow-[0_-100px_200px_rgba(0,0,0,0.7)]">
         
-        {/* Drinking Water Advertisement Section */}
         <section id="product" className="relative py-24 sm:py-40 overflow-hidden">
           <div className="absolute inset-0 z-0">
             <Image 
@@ -137,7 +133,6 @@ export default function Home() {
 
           <div className="relative z-10 max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-              {/* Image Container - First on Mobile */}
               <div className="relative group mt-8 lg:mt-0 order-1 lg:order-2">
                 <div className="absolute -inset-4 bg-primary/20 rounded-[2rem] sm:rounded-[4rem] blur-3xl group-hover:bg-primary/30 transition-all duration-1000 opacity-20" />
                 <div className="relative aspect-[4/5] w-full rounded-[2rem] sm:rounded-[4rem] overflow-hidden border border-white/10 shadow-2xl">
@@ -155,7 +150,6 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Text Content - Second on Mobile */}
               <div className="space-y-8 sm:space-y-12 order-2 lg:order-1">
                 <div className="space-y-4">
                   <h2 className="text-[10px] sm:text-sm uppercase tracking-[0.4em] sm:tracking-[0.6em] text-primary font-bold">The Source</h2>
@@ -189,7 +183,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Packaging & Pricing Info Section - Centered Second Row */}
             <div className="mt-24 sm:mt-40 flex flex-wrap justify-center gap-8">
               {VARIANTS.map((variant) => (
                 <div 
@@ -202,7 +195,9 @@ export default function Home() {
                   
                   <div className="space-y-6">
                     <div>
-                      <h4 className="text-[10px] uppercase tracking-[0.4em] font-black text-muted-foreground mb-2">{variant.subtitle}</h4>
+                      <h4 className="text-[10px] uppercase tracking-[0.4em] font-black text-primary mb-2">
+                        {variant.subtitle}
+                      </h4>
                       <h5 className="text-3xl font-black tracking-tight uppercase">{variant.name}</h5>
                     </div>
 
@@ -214,10 +209,6 @@ export default function Home() {
                       <div className="flex items-center justify-between pb-4 border-b border-white/5">
                         <span className="text-sm text-muted-foreground">Price Per Case</span>
                         <span className="text-2xl font-black text-primary">{variant.caseInfo.pricePerCase}</span>
-                      </div>
-                      <div className="flex items-center justify-between pb-4 border-b border-white/5">
-                        <span className="text-sm text-muted-foreground">Unit Price</span>
-                        <span className="text-lg font-bold">{variant.price}</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-sm text-muted-foreground">Availability</span>

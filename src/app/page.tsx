@@ -75,13 +75,13 @@ export default function Home() {
       <section className="relative h-[300vh] w-full z-10">
         <div className="sticky top-0 h-screen w-full flex flex-col justify-center px-6 md:px-24 overflow-hidden">
           <div className={cn(
-            "max-w-xs w-full flex flex-col items-start text-left transition-all duration-700 transform",
+            "max-w-md w-full flex flex-col items-start text-left transition-all duration-700 transform",
             isTransitioning ? "opacity-0 -translate-x-12 scale-95" : "opacity-100 translate-x-0 scale-100",
             scrollProgress > 0.6 ? "opacity-0 translate-y-[-20px] pointer-events-none" : "opacity-100 translate-y-0"
           )}>
             <div className="space-y-1">
               <h1 className="text-4xl md:text-6xl font-black tracking-tighter leading-none m-0 p-0 text-white drop-shadow-2xl">
-                BLIZ BIGSTAR
+                BLIZ BIGSTAR <span className="text-2xl md:text-4xl opacity-70 ml-2">1L</span>
               </h1>
               <p className="text-[10px] md:text-xs uppercase tracking-[0.5em] font-black text-white/70">
                 Packaged drinking water

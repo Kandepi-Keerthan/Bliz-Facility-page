@@ -4,7 +4,7 @@ import React from 'react';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ShieldAlert, Truck, RotateCcw, CreditCard } from 'lucide-react';
+import { ChevronLeft, ShieldAlert, Truck, RotateCcw, CreditCard, ClipboardCheck } from 'lucide-react';
 import Link from 'next/link';
 
 export default function TermsOfService() {
@@ -40,7 +40,7 @@ export default function TermsOfService() {
                 <h2 className="text-2xl font-black tracking-tight uppercase">Payment & Credit</h2>
               </div>
               <p className="text-muted-foreground leading-relaxed text-lg">
-                All business transactions with Anu Enterprises are strictly on a <span className="text-white font-bold">non-credit basis</span>. Payments must be cleared in full at the time of order confirmation or upon delivery, as per the specific agreement made during the purchase.
+                All business transactions with Anu Enterprises are strictly on a <span className="text-white font-bold">non-credit basis</span>. Payments must be cleared in full at the time of order confirmation or upon collection/delivery, as per the specific agreement made during the purchase.
               </p>
             </div>
 
@@ -53,7 +53,7 @@ export default function TermsOfService() {
                 <h2 className="text-2xl font-black tracking-tight uppercase">Returns & Replacements</h2>
               </div>
               <p className="text-muted-foreground leading-relaxed text-lg">
-                We take immense pride in our quality control. Returns or replacements are <span className="text-white font-bold">only accepted</span> in the case of verifiable manufacturing defects. Any such issues must be reported immediately upon delivery. General returns or replacements for non-defective items are not permitted once the product has been accepted and the seal is broken.
+                We take immense pride in our quality control. Returns or replacements are <span className="text-white font-bold">only accepted</span> in the case of verifiable manufacturing defects. Any such issues must be reported immediately upon receipt. General returns or replacements for non-defective items are not permitted once the product has been accepted and the seal is broken.
               </p>
             </div>
 
@@ -63,19 +63,32 @@ export default function TermsOfService() {
                 <div className="w-12 h-12 rounded-2xl bg-primary/5 flex items-center justify-center text-primary">
                   <Truck className="w-6 h-6" />
                 </div>
-                <h2 className="text-2xl font-black tracking-tight uppercase">Delivery Logistics</h2>
+                <h2 className="text-2xl font-black tracking-tight uppercase">Logistics & Collection</h2>
               </div>
               <div className="space-y-4">
                 <p className="text-muted-foreground leading-relaxed text-lg">
-                  Standard delivery services are provided within a <span className="text-white font-bold">5 to 10 km radius</span> of our facility in Somangalam, Chennai.
+                  By default, Anu Enterprises does not provide a standard delivery service. All customers are expected to <span className="text-white font-bold">personally collect their orders from our facility</span> in Somangalam, Chennai.
                 </p>
                 <div className="p-6 bg-primary/5 rounded-2xl border border-primary/10">
-                  <p className="text-sm font-bold text-primary uppercase tracking-widest mb-2">Extended Delivery</p>
+                  <p className="text-sm font-bold text-primary uppercase tracking-widest mb-2">Optional Delivery</p>
                   <p className="text-muted-foreground leading-relaxed">
-                    Orders requiring delivery beyond this radius will incur additional transportation costs. These costs will be calculated based on distance and order volume and will be communicated at the time of order placement.
+                    In specific instances where delivery is requested and agreed upon, <span className="text-white font-bold">additional transportation charges will apply</span>. These charges are calculated based on distance, labor, and order volume, and must be settled as part of the total order cost.
                   </p>
                 </div>
               </div>
+            </div>
+
+            {/* Order Acceptance */}
+            <div className="bg-card border border-white/5 p-8 sm:p-12 rounded-[2rem] sm:rounded-[3rem] shadow-xl space-y-6">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-primary/5 flex items-center justify-center text-primary">
+                  <ClipboardCheck className="w-6 h-6" />
+                </div>
+                <h2 className="text-2xl font-black tracking-tight uppercase">Order Acceptance</h2>
+              </div>
+              <p className="text-muted-foreground leading-relaxed text-lg">
+                Once an order is collected or delivered and the invoice is signed, the product is considered accepted in good condition. Customers are advised to inspect the packaging and seals at the time of handover.
+              </p>
             </div>
 
             {/* Regulatory Compliance */}

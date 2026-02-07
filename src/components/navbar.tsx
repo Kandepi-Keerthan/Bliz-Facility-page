@@ -19,7 +19,7 @@ export const Navbar = () => {
 
   const navLinks = [
     { name: 'Product', href: '#product' },
-    { name: 'Nutrition', href: '#nutrition' },
+    { name: 'Integrity', href: '#nutrition' },
     { name: 'Reviews', href: '#reviews' },
     { name: 'FAQ', href: '#faq' },
     { name: 'Contact', href: '#contact' },

@@ -21,7 +21,7 @@ export const Footer = () => {
             <h4 className="text-xs uppercase tracking-[0.4em] font-bold text-white/40">Navigation</h4>
             <ul className="space-y-3 text-white/60 text-sm font-medium">
               <li><a href="#product" className="hover:text-white transition-colors">About Product</a></li>
-              <li><a href="#nutrition" className="hover:text-white transition-colors">Certification</a></li>
+              <li><a href="#nutrition" className="hover:text-white transition-colors">Integrity</a></li>
               <li><a href="#location" className="hover:text-white transition-colors">Distribution</a></li>
               <li><a href="#contact" className="hover:text-white transition-colors">Contact Us</a></li>
             </ul>

@@ -9,6 +9,11 @@ export interface DrinkVariant {
   frameCount: number;
   sequenceUrlPattern: string; // e.g., "https://.../frame_{index}.jpg"
   price: string;
+  caseInfo: {
+    bottlesPerCase: number;
+    pricePerCase: string;
+    availability: 'In Stock' | 'Limited' | 'Out of Stock';
+  };
 }
 
 export interface Review {

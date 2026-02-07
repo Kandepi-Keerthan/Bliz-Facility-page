@@ -11,7 +11,12 @@ export const VARIANTS: DrinkVariant[] = [
     mode: 'dark',
     frameCount: 192,
     sequenceUrlPattern: 'https://nmvdkysrupsrqadnmcpg.supabase.co/storage/v1/object/public/product%20image/ezgif-frame-{index}.jpg',
-    price: '$2.99',
+    price: '₹20',
+    caseInfo: {
+      bottlesPerCase: 12,
+      pricePerCase: '₹220',
+      availability: 'In Stock'
+    }
   },
   {
     id: '02',
@@ -22,7 +27,12 @@ export const VARIANTS: DrinkVariant[] = [
     mode: 'dark',
     frameCount: 192,
     sequenceUrlPattern: 'https://picsum.photos/seed/grape-{index}/1920/1080',
-    price: '$3.49',
+    price: '₹35',
+    caseInfo: {
+      bottlesPerCase: 24,
+      pricePerCase: '₹750',
+      availability: 'In Stock'
+    }
   },
   {
     id: '03',
@@ -33,7 +43,12 @@ export const VARIANTS: DrinkVariant[] = [
     mode: 'dark',
     frameCount: 192,
     sequenceUrlPattern: 'https://picsum.photos/seed/cherry-{index}/1920/1080',
-    price: '$3.49',
+    price: '₹35',
+    caseInfo: {
+      bottlesPerCase: 24,
+      pricePerCase: '₹750',
+      availability: 'Limited'
+    }
   },
 ];
 

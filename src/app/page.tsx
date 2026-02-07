@@ -8,7 +8,7 @@ import { LoadingOverlay } from '@/components/loading-overlay';
 import { VariantNav } from '@/components/variant-nav';
 import { VARIANTS, REVIEWS } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
-import { Droplets, ShieldCheck, Zap, Mail, Phone } from 'lucide-react';
+import { Droplets, ShieldCheck, Zap, Mail, Phone, Package, ShoppingCart, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { NutritionFacts } from '@/components/sections/nutrition-facts';
 import { FAQSection } from '@/components/sections/faq-section';
@@ -131,7 +131,7 @@ export default function Home() {
 
           <div className="relative z-10 max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-              {/* Image Container - Comes first on mobile (order-1), second on desktop (lg:order-2) */}
+              {/* Image Container */}
               <div className="relative group mt-8 lg:mt-0 order-1 lg:order-2">
                 <div className="absolute -inset-4 bg-primary/20 rounded-[2rem] sm:rounded-[4rem] blur-3xl group-hover:bg-primary/30 transition-all duration-1000 opacity-20" />
                 <div className="relative aspect-[4/5] w-full rounded-[2rem] sm:rounded-[4rem] overflow-hidden border border-white/10 shadow-2xl">
@@ -149,7 +149,7 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Text Content - Comes second on mobile (order-2), first on desktop (lg:order-1) */}
+              {/* Text Content */}
               <div className="space-y-8 sm:space-y-12 order-2 lg:order-1">
                 <div className="space-y-4">
                   <h2 className="text-[10px] sm:text-sm uppercase tracking-[0.4em] sm:tracking-[0.6em] text-primary font-bold">The Gold Standard</h2>
@@ -181,6 +181,53 @@ export default function Home() {
                   ))}
                 </div>
               </div>
+            </div>
+
+            {/* Packaging & Pricing Info Section */}
+            <div className="mt-24 sm:mt-40 grid lg:grid-cols-3 gap-8">
+              {VARIANTS.map((variant) => (
+                <div key={variant.id} className="relative group bg-card border border-white/5 rounded-[2.5rem] p-10 shadow-2xl transition-all duration-500 hover:border-primary/20 hover:-translate-y-2">
+                  <div className="absolute top-8 right-8 text-primary opacity-20 group-hover:opacity-40 transition-opacity">
+                    <Package className="w-12 h-12" />
+                  </div>
+                  
+                  <div className="space-y-6">
+                    <div>
+                      <h4 className="text-[10px] uppercase tracking-[0.4em] font-black text-muted-foreground mb-2">{variant.subtitle}</h4>
+                      <h5 className="text-3xl font-black tracking-tight">{variant.name}</h5>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between pb-4 border-b border-white/5">
+                        <span className="text-sm text-muted-foreground">Bottles Per Case</span>
+                        <span className="text-lg font-black">{variant.caseInfo.bottlesPerCase} Units</span>
+                      </div>
+                      <div className="flex items-center justify-between pb-4 border-b border-white/5">
+                        <span className="text-sm text-muted-foreground">Price Per Case</span>
+                        <span className="text-2xl font-black text-primary">{variant.caseInfo.pricePerCase}</span>
+                      </div>
+                      <div className="flex items-center justify-between pb-4 border-b border-white/5">
+                        <span className="text-sm text-muted-foreground">Unit Price</span>
+                        <span className="text-lg font-bold">{variant.price}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-muted-foreground">Availability</span>
+                        <div className="flex items-center gap-2">
+                          <CheckCircle2 className={cn("w-4 h-4", variant.caseInfo.availability === 'In Stock' ? "text-green-500" : "text-amber-500")} />
+                          <span className={cn("text-xs font-black uppercase tracking-widest", variant.caseInfo.availability === 'In Stock' ? "text-green-500" : "text-amber-500")}>
+                            {variant.caseInfo.availability}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <Button variant="outline" className="w-full h-14 rounded-full border-primary/20 hover:bg-primary hover:text-primary-foreground group-hover:border-primary transition-all font-black uppercase tracking-widest text-xs">
+                      <ShoppingCart className="w-4 h-4 mr-2" />
+                      Inquire Wholesale
+                    </Button>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>

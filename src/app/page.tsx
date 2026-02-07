@@ -204,7 +204,7 @@ export default function Home() {
                     <div className="space-y-4">
                       <div className="flex items-center justify-between pb-4 border-b border-white/5">
                         <span className="text-sm text-muted-foreground">Quantity Per Case</span>
-                        <span className="text-lg font-black">{variant.caseInfo.bottlesPerCase} {variant.caseInfo.bottlesPerCase === 1 ? 'Unit' : 'Units'}</span>
+                        <span className="text-lg font-black">{variant.caseInfo.bottlesPerCase} {variant.caseInfo.bottlesPerCase === 1 ? 'Bottle' : 'Bottles'}</span>
                       </div>
                       <div className="flex items-center justify-between pb-4 border-b border-white/5">
                         <span className="text-sm text-muted-foreground">Price Per Case</span>

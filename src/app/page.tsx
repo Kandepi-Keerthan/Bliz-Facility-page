@@ -120,19 +120,19 @@ export default function Home() {
                   Not all water is created equal. Bliz is a testament to purity—harvested from our own property's pristine ground water and enhanced with the precision of modern science.
                 </p>
 
-                <div className="grid sm:grid-cols-3 gap-6 sm:gap-8 pt-4 sm:pt-8">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8 pt-6 sm:pt-12">
                   {[
                     { icon: <Droplets className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: 'Own Farm Source', sub: 'Ground Water' },
                     { icon: <ShieldCheck className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: '7-Step Filter', sub: 'Triple Purified' },
                     { icon: <Zap className="w-6 h-6 sm:w-8 h-8 text-primary" />, label: 'TDS Level', sub: 'Mineral Rich' },
                   ].map((item, i) => (
-                    <div key={i} className="space-y-2 sm:space-y-3">
-                      <div className="w-12 h-12 sm:w-16 h-16 rounded-xl sm:rounded-2xl bg-primary/5 flex items-center justify-center border border-primary/10">
+                    <div key={i} className="flex sm:flex-col items-center sm:items-start gap-5 sm:gap-0 sm:space-y-4 bg-white/5 sm:bg-transparent p-5 sm:p-0 rounded-2xl sm:rounded-none border border-white/5 sm:border-none shadow-sm sm:shadow-none">
+                      <div className="w-12 h-12 sm:w-16 h-16 rounded-xl sm:rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20 shrink-0">
                         {item.icon}
                       </div>
-                      <div>
-                        <h4 className="font-bold text-base sm:text-lg leading-tight">{item.label}</h4>
-                        <p className="text-[10px] uppercase tracking-widest text-muted-foreground">{item.sub}</p>
+                      <div className="flex flex-col">
+                        <h4 className="font-bold text-base sm:text-xl leading-tight text-white">{item.label}</h4>
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-primary/70 font-bold mt-1">{item.sub}</p>
                       </div>
                     </div>
                   ))}
